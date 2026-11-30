@@ -548,3 +548,39 @@ main, .cinta-marco { overflow-x: clip; }
 .campo textarea { min-height: 96px; resize: vertical; }
 .pedido__enviar { margin-top: 20px; width: 100%; }
 .pedido__estado { font-family: var(--f-ui); font-size: 15px; margin-top: 12px; min-height: 1.4em; }
+
+/* ==========================================================
+   ESCALA DE ESCRITORIO
+   En pantallas de compu los tamaños dependen también del alto:
+   en una notebook (≈1366×650 útiles) el hero entra entero, y en
+   pantallas grandes vuelve a los tamaños completos.
+   ========================================================== */
+@media (min-width: 900px) {
+  .encabezado .contenedor { padding-block: clamp(10px, 1.8vh, 18px); }
+  .encabezado__logo img { width: clamp(58px, 8vh, 76px); }
+  .nav a { font-size: clamp(19px, 2.6vh, 22px); }
+
+  .hero { padding-top: clamp(22px, 4.5vh, 52px); }
+  .hero__grilla { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 4vw, 56px); }
+  .hero__titulo { font-size: clamp(64px, min(9.2vw, 15.5vh), 128px); }
+  .hero__texto { margin-top: clamp(14px, 2.6vh, 28px); padding-top: clamp(10px, 1.8vh, 18px); font-size: clamp(17px, 2.5vh, 22px); }
+  .hero__acciones { margin-top: clamp(14px, 2.6vh, 28px); }
+  /* el grabado se achica con el alto de la pantalla para que todo el hero se vea de una */
+  .hero__grabado { width: min(40vw, calc(100vh - 190px), 540px); min-width: 320px; }
+  .sello { width: clamp(118px, 17vh, 170px); height: clamp(118px, 17vh, 170px); left: clamp(-62px, -4vw, -40px); bottom: 10%; }
+
+  .manifiesto__frase { font-size: clamp(30px, min(4.2vw, 7vh), 62px); }
+  .manifiesto--historia .vinetas { max-width: min(100%, calc(4 * (100vh - 430px))); }
+
+  .fichero { padding-top: clamp(56px, 9vh, 90px); }
+  .fichero__titulo { font-size: clamp(72px, min(8.5vw, 15vh), 128px); }
+  .panel .ficha { min-height: min(560px, 74vh); padding: clamp(20px, 3vh, 30px) clamp(24px, 2.4vw, 34px) clamp(22px, 3.4vh, 34px); }
+  .panel .ficha__frente { grid-template-columns: clamp(170px, min(18vw, 32vh), 260px) minmax(0, 1fr); gap: clamp(22px, 2.4vw, 34px); }
+  .panel .ficha__titulo { font-size: clamp(38px, min(4.4vw, 7.5vh), 68px); }
+  .solapa { min-height: clamp(44px, 6vh, 52px); font-size: clamp(20px, 2.8vh, 24px); }
+
+  .biblioteca__caja h2 { font-size: clamp(44px, min(4.6vw, 8vh), 64px); }
+  .ver-todo__texto { font-size: clamp(34px, min(4vw, 7vh), 58px); }
+  .pie__lema { font-size: clamp(64px, min(8vw, 14vh), 120px); }
+  .pie__lema-sub { font-size: clamp(24px, min(2.8vw, 4.6vh), 44px); }
+}
