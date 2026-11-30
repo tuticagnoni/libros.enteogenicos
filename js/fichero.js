@@ -15,6 +15,12 @@ const ESCRITORIO = window.matchMedia('(min-width: 900px)');
 const PAGINA = document.body.dataset.pagina || 'catalogo';
 const CANTIDAD_DESTACADOS = 6;
 
+/* WhatsApp para pedidos: número con código de país, sin + ni espacios
+   (ej.: 5493415551234). Si queda vacío, no se muestra el botón. */
+const WHATSAPP = '';
+
+const SIN_MOVIMIENTO = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 const estado = {
   libros: [],
   filtro: 'Todos',
@@ -150,7 +156,7 @@ function fichaHTML(b, conTitulo) {
   const acciones = (reverso) => `
     <div class="ficha__acciones">
       <button type="button" class="boton boton--tinta boton--chico" data-accion="voltear">${reverso ? 'Volver al frente' : 'Ver reseña'}</button>
-      <button type="button" class="boton boton--tinta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
+      <button type="button" class="boton boton--cta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
     </div>`;
 
   if (estado.reverso) {
@@ -208,8 +214,65 @@ function pintarMazo() {
   $('#panel').innerHTML = escritorio && elegido ? `<div class="ficha">${fichaHTML(elegido, true)}</div>` : '';
 }
 
+/* escritorio: cambia la ficha del costado sin rearmar la lista
+   (así el hover sobre las solapas va pasando de libro sin parpadeos) */
+function mostrarEnPanel(id) {
+  if (estado.abierto === id) return;
+  const b = librosVisibles().find((x) => x.id === id);
+  if (!b) return;
+  estado.abierto = id;
+  estado.reverso = false;
+  document.querySelectorAll('#mazo .mazo__item').forEach((li) => {
+    const solapa = li.querySelector('.solapa');
+    const activo = solapa.dataset.id === id;
+    li.classList.toggle('activo', activo);
+    solapa.setAttribute('aria-pressed', String(activo));
+  });
+  $('#panel').innerHTML = `<div class="ficha">${fichaHTML(b, true)}</div>`;
+}
+
+/* "Ver reseña": media vuelta, se cambia la cara y termina de girar */
+function voltear() {
+  const cambiar = () => { estado.reverso = !estado.reverso; pintarFicha(); };
+  const ficha = ESCRITORIO.matches ? $('#panel .ficha') : $('#mazo .ficha');
+  if (!ficha || SIN_MOVIMIENTO.matches) { cambiar(); return; }
+  ficha.classList.add('ficha--ida');
+  ficha.addEventListener('animationend', () => {
+    cambiar();
+    const nueva = ESCRITORIO.matches ? $('#panel .ficha') : $('#mazo .ficha');
+    if (!nueva) return;
+    nueva.classList.add('ficha--vuelta');
+    nueva.addEventListener('animationend', () => nueva.classList.remove('ficha--vuelta'), { once: true });
+  }, { once: true });
+}
+
+// rearma solo la ficha abierta (sin tocar la lista)
+function pintarFicha() {
+  const b = librosVisibles().find((x) => x.id === estado.abierto);
+  if (!b) return;
+  if (ESCRITORIO.matches) {
+    $('#panel').innerHTML = `<div class="ficha">${fichaHTML(b, true)}</div>`;
+  } else {
+    const ficha = $('#mazo .ficha');
+    if (ficha) ficha.innerHTML = fichaHTML(b, false);
+  }
+  document.querySelector('[data-accion="voltear"]')?.focus({ preventScroll: true });
+}
+
+// adelanta la descarga de las tapas para que al pasar de libro aparezcan al toque
+function precargarTapas() {
+  const lista = librosVisibles().slice(0, PAGINA === 'inicio' ? CANTIDAD_DESTACADOS : 12);
+  const cargar = () => lista.forEach((b) => { if (b.imagen) { const i = new Image(); i.decoding = 'async'; i.src = b.imagen; } });
+  if ('requestIdleCallback' in window) requestIdleCallback(cargar, { timeout: 2500 });
+  else setTimeout(cargar, 1200);
+}
+
 function abrir(id) {
   const escritorio = ESCRITORIO.matches;
+  if (escritorio) {
+    mostrarEnPanel(id);
+    return;
+  }
   if (!escritorio && estado.abierto === id) {
     estado.abierto = null; // en celular, tocar la solapa abierta la cierra
   } else {
@@ -230,8 +293,15 @@ function abrirPedido(id) {
   const b = estado.libros.find((x) => x.id === id);
   if (!b) return;
   $('#pedido-libro').value = `${b.titulo} — ${b.autor}`;
-  $('#pedido-libro-texto').textContent = `${b.titulo}, de ${b.autor}`;
+  const texto = $('#pedido-libro-texto');
+  texto.innerHTML = `<b>${escapar(b.titulo)}</b>de ${escapar(b.autor)}`;
   $('#pedido-estado').textContent = '';
+  const wa = $('#pedido-whatsapp');
+  if (wa) {
+    wa.hidden = !WHATSAPP;
+    const mensaje = `¡Hola! Quiero pedir el libro "${b.titulo}", de ${b.autor}.`;
+    $('#pedido-whatsapp-link').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  }
   $('#form-pedido').hidden = false;
   const dialogo = $('#pedido');
   if (typeof dialogo.showModal === 'function') dialogo.showModal();
@@ -333,15 +403,20 @@ function eventos() {
     if (solapa) return abrir(solapa.dataset.id);
     const accion = e.target.closest('[data-accion]');
     if (!accion) return;
-    if (accion.dataset.accion === 'voltear') {
-      estado.reverso = !estado.reverso;
-      pintarMazo();
-      document.querySelector('[data-accion="voltear"]')?.focus({ preventScroll: true });
-    }
+    if (accion.dataset.accion === 'voltear') voltear();
     if (accion.dataset.accion === 'pedir') abrirPedido(accion.dataset.id);
   };
   $('#mazo').addEventListener('click', alTocar);
   $('#panel').addEventListener('click', alTocar);
+
+  // escritorio: pasar el mouse (o tabular) por las solapas va cambiando el libro
+  const alPasar = (e) => {
+    if (!ESCRITORIO.matches) return;
+    const solapa = e.target.closest('.solapa');
+    if (solapa) mostrarEnPanel(solapa.dataset.id);
+  };
+  $('#mazo').addEventListener('mouseover', alPasar);
+  $('#mazo').addEventListener('focusin', alPasar);
 
   ESCRITORIO.addEventListener('change', pintarMazo);
 
@@ -366,6 +441,7 @@ async function iniciar() {
   estado.abierto = librosVisibles()[0]?.id ?? null;
   pintarFiltros();
   pintarMazo();
+  precargarTapas();
 }
 
 document.addEventListener('DOMContentLoaded', iniciar);

@@ -41,7 +41,7 @@
   <header class="encabezado">
     <div class="contenedor">
       <a class="encabezado__logo" href="index.html" aria-label="Libros Enteogénicos, inicio">
-        <img src="img/grafica/logo-negro.png" alt="Logo de Libros Enteogénicos" width="76" height="58">
+        <img src="img/grafica/logo-negro.webp" alt="Logo de Libros Enteogénicos" width="76" height="58">
       </a>
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
         <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="3"/></svg>
@@ -60,7 +60,7 @@
 
   <main>
     <section class="fichero contenedor" id="fichero" aria-labelledby="titulo-fichero">
-      <div class="fichero__cabeza">
+      <div class="fichero__cabeza fichero__cabeza--apilada">
         <h1 id="titulo-fichero" class="titulo-grabado fichero__titulo">Catálogo</h1>
         <div class="herramientas">
           <label class="visualmente-oculto" for="buscador">Buscar por título, autor o tema</label>
@@ -101,7 +101,7 @@
   <dialog class="pedido" id="pedido" aria-labelledby="titulo-pedido">
     <div class="pedido__cuerpo">
       <button class="pedido__cerrar" type="button" id="pedido-cerrar" aria-label="Cerrar">✕</button>
-      <h2 id="titulo-pedido" class="titulo-medio">Pedir libro</h2>
+      <h2 id="titulo-pedido" class="titulo-medio">Tu próximo libro</h2>
       <p class="pedido__libro" id="pedido-libro-texto"></p>
       <form name="pedido" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" id="form-pedido">
         <input type="hidden" name="form-name" value="pedido">
@@ -114,6 +114,10 @@
         <button class="boton boton--tinta pedido__enviar" type="submit">Enviar pedido</button>
         <p class="pedido__estado" id="pedido-estado" aria-live="polite"></p>
       </form>
+      <div class="pedido__whatsapp" id="pedido-whatsapp" hidden>
+        <p>¿Preferís escribirnos directo?</p>
+        <a class="boton boton--cta" id="pedido-whatsapp-link" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
     </div>
   </dialog>
 
