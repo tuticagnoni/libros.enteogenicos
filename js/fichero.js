@@ -89,7 +89,8 @@ function normalizarLibro(b) {
     autor: b.autor || '',
     paginas: b.paginas || '',
     anio: b.añoPublicacion || b.anio || '',
-    categoria: b.categoria || 'Otros',
+    // sin categoría (o "Otros") el libro no lleva etiqueta ni filtro
+    categoria: /^otros$/i.test(String(b.categoria || '').trim()) ? '' : String(b.categoria || '').trim(),
     resumenCorto: b.resumenCorto || '',
     resumenCompleto: b.resumenCompleto || b.resumenCorto || '',
     tags,
@@ -117,9 +118,7 @@ async function cargarLibros() {
 /* ---------- filtros ---------- */
 function categorias() {
   const vistas = [];
-  estado.libros.forEach((b) => { if (!vistas.includes(b.categoria)) vistas.push(b.categoria); });
-  // "Otros" siempre al final
-  vistas.sort((a, b) => (a === 'Otros') - (b === 'Otros'));
+  estado.libros.forEach((b) => { if (b.categoria && !vistas.includes(b.categoria)) vistas.push(b.categoria); });
   return ['Todos', ...vistas];
 }
 
@@ -174,13 +173,13 @@ function fichaHTML(b, conTitulo) {
     <div class="ficha__frente">
       <div class="ficha__tapa">${tapaHTML(b)}</div>
       <div style="min-width:0">
-        ${conTitulo ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ficha__tema">${escapar(b.categoria)}</span>${b.nuevo ? '<span class="sello-nuevo" style="margin:0">Nuevo</span>' : ''}</div>${titulo}` : ''}
+        ${conTitulo ? `${b.categoria || b.nuevo ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${b.categoria ? `<span class="ficha__tema">${escapar(b.categoria)}</span>` : ''}${b.nuevo ? '<span class="sello-nuevo" style="margin:0">Nuevo</span>' : ''}</div>` : ''}${titulo}` : ''}
         <dl class="ficha__datos">
           <dt>AUTOR</dt><dd>${escapar(b.autor)}</dd>
           <dt>AÑO</dt><dd>${escapar(b.anio) || '—'}</dd>
           <dt>PÁGINAS</dt><dd>${b.paginas ? escapar(b.paginas) + ', A5' : 'A5'}</dd>
         </dl>
-        ${conTitulo ? '' : `<span class="ficha__tema">${escapar(b.categoria)}</span>`}
+        ${conTitulo || !b.categoria ? '' : `<span class="ficha__tema">${escapar(b.categoria)}</span>`}
       </div>
     </div>
     ${acciones(false)}`;
@@ -311,7 +310,7 @@ function abrirPedido(id) {
   $('#pedido-estado').textContent = '';
   const wa = $('#pedido-whatsapp');
   if (wa) {
-    wa.hidden = !WHATSAPP;
+    wa.hidden = false; // mientras no esté el número, abre WhatsApp para elegir el contacto
     const mensaje = `¡Hola! Quiero pedir el libro "${b.titulo}", de ${b.autor}.`;
     $('#pedido-whatsapp-link').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   }

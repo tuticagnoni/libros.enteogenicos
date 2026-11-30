@@ -211,3 +211,62 @@
   .pasos--historia .pasos__lista li:nth-child(1) { --x: calc(-1 * min(400px, 29vw)); }
   .pasos--historia .pasos__lista li:nth-child(3) { --x: min(400px, 29vw); }
 }
+
+/* ==========================================================
+   MANIFIESTO: final con zoom al río + variantes para comparar
+   ========================================================== */
+.manifiesto--historia { height: 440vh; }
+.manifiesto--historia .contenedor > :not(.manifiesto__zoom) { opacity: var(--fuera, 1); }
+.manifiesto__zoom { position: absolute; inset: 0; z-index: 5; pointer-events: none; visibility: hidden; }
+.manifiesto__zoom img {
+  position: absolute; max-width: none; object-fit: cover; transform-origin: 50% 50%;
+  outline: 3px solid var(--kraft); outline-offset: 6px; filter: url(#aspero-img);
+}
+.manifiesto__zoom-papel { position: absolute; background: var(--kraft); opacity: 0; }
+
+/* pila: caen torcidos uno encima del otro */
+.manifiesto--pila .vinetas, .manifiesto--estampa .vinetas {
+  grid-template-columns: minmax(0, 1fr); justify-items: center; max-width: none; margin-top: 36px;
+}
+.manifiesto--pila .vinetas figure {
+  grid-area: 1 / 1; width: min(42vh, 68vw);
+  opacity: 0; transform: translateY(-60vh) rotate(calc(var(--r) * 3));
+  transition: opacity .2s ease, transform .6s cubic-bezier(.25, 1.35, .5, 1);
+}
+.manifiesto--pila .vinetas figure:nth-child(1) { --r: -7deg; --x: -34px; --y: 6px; }
+.manifiesto--pila .vinetas figure:nth-child(2) { --r: 5deg;  --x: 30px;  --y: -8px; }
+.manifiesto--pila .vinetas figure:nth-child(3) { --r: -2deg; --x: -10px; --y: 12px; }
+.manifiesto--pila .vinetas figure:nth-child(4) { --r: 3deg;  --x: 12px;  --y: -4px; }
+.manifiesto--pila .vinetas figure.golpe { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.manifiesto--pila .vinetas img { box-shadow: 10px 10px 0 rgba(0, 0, 0, .55); }
+
+/* estampa: un solo grabado grande que se re-estampa */
+.manifiesto--estampa .vinetas figure {
+  grid-area: 1 / 1; width: min(48vh, 78vw);
+  opacity: 0; transform: scale(1.8) rotate(-6deg);
+  transition: opacity .12s ease, transform .42s cubic-bezier(.3, 1.6, .5, 1);
+}
+.manifiesto--estampa .vinetas figure.golpe { opacity: 1; transform: none; }
+.manifiesto--estampa .vinetas figure.golpe img { animation: tinta-fresca .5s ease-out; }
+@keyframes tinta-fresca { from { box-shadow: 0 0 0 14px var(--rojo); } to { box-shadow: 0 0 0 0 var(--rojo); } }
+
+/* intercalados: la frase en partes, cada una con su grabado, alternando lados */
+.intercalado { display: grid; width: 100%; }
+.par {
+  grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px); align-items: center;
+  opacity: 0; transform: translateY(50px); transition: opacity .45s ease, transform .7s cubic-bezier(.2, .9, .3, 1.1);
+}
+.par.activo { opacity: 1; transform: none; }
+.par.paso { opacity: 0; transform: translateY(-50px); }
+.par:nth-child(even) .par__texto { order: 2; }
+.par__texto { margin: 0; font-weight: 600; font-size: clamp(30px, min(4.8vw, 8.5vh), 76px); line-height: 1.08; text-wrap: balance; }
+.par figure { margin: 0; justify-self: center; width: min(100%, 60vh); opacity: 0; transform: scale(1.4) rotate(-6deg); transition: opacity .2s ease, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.par figure.golpe { opacity: 1; transform: none; }
+.par img { width: 100%; aspect-ratio: 1; outline: 3px solid var(--kraft); outline-offset: 6px; }
+@media (max-width: 899px) {
+  .par { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .par:nth-child(even) .par__texto { order: 0; }
+  .par__texto { font-size: 30px; }
+  .par figure { width: min(100%, 44vh); }
+}

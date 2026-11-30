@@ -95,27 +95,124 @@
     return recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : 0;
   };
 
-  // manifiesto: la frase se entinta palabra por palabra, después golpean los grabados
+  // manifiesto: la frase se entinta, golpean los grabados y al final el río crece hasta ocupar
+  // la pantalla y lo "atravesás" hacia el catálogo.
+  // Variantes para comparar (?grabados=fila | pila | intercalados | estampa)
   const manifiesto = $('.manifiesto');
-  let palabras = [], vinetas = [];
+  const VARIANTES = ['fila', 'pila', 'intercalados', 'estampa'];
+  const pedida = new URLSearchParams(location.search).get('grabados');
+  const VARIANTE = VARIANTES.includes(pedida) ? pedida : 'fila';
+  let palabras = [], vinetas = [], pares = [], zoom = null, contMan = null, origenZoom = null;
+
+  const enPalabras = (el, texto) => {
+    el.textContent = '';
+    const lista = texto.trim().split(/\s+/);
+    lista.forEach((p, i) => {
+      const s = document.createElement('span');
+      s.className = 'palabra';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = p;
+      el.appendChild(s);
+      if (i < lista.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return $$('.palabra', el);
+  };
+
   if (manifiesto) {
-    manifiesto.classList.add('manifiesto--historia');
+    manifiesto.classList.add('manifiesto--historia', `manifiesto--${VARIANTE}`);
+    contMan = $('.contenedor', manifiesto);
     const frase = $('.manifiesto__frase', manifiesto);
-    if (frase) {
-      frase.setAttribute('aria-label', frase.textContent.trim());
-      const texto = frase.textContent.trim().split(/\s+/);
-      frase.textContent = '';
-      texto.forEach((p, i) => {
-        const s = document.createElement('span');
-        s.className = 'palabra';
-        s.setAttribute('aria-hidden', 'true');
-        s.textContent = p;
-        frase.appendChild(s);
-        if (i < texto.length - 1) frase.appendChild(document.createTextNode(' '));
+    const caja = $('.vinetas', manifiesto);
+    // el río va último: es el que se agranda
+    const rio = $$('figure', caja).find((f) => /vineta-rio/.test(f.querySelector('img').src));
+    if (rio) caja.appendChild(rio);
+    vinetas = $$('figure', caja);
+    origenZoom = rio?.querySelector('img');
+    const texto = frase.textContent.trim();
+    frase.setAttribute('aria-label', texto);
+
+    if (VARIANTE === 'intercalados') {
+      // la frase en cuatro partes, cada una con su grabado al lado
+      const palabrasTexto = texto.split(/\s+/);
+      const cortes = [5, 11, 16, palabrasTexto.length];
+      const trozos = cortes.map((c, i) => palabrasTexto.slice(i ? cortes[i - 1] : 0, c).join(' '));
+      const marco = document.createElement('div');
+      marco.className = 'intercalado';
+      marco.setAttribute('aria-hidden', 'true');
+      trozos.forEach((t, i) => {
+        const par = document.createElement('div');
+        par.className = 'par';
+        const pt = document.createElement('p');
+        pt.className = 'par__texto';
+        par.appendChild(pt);
+        if (vinetas[i]) par.appendChild(vinetas[i]);
+        marco.appendChild(par);
+        pares.push({ el: par, fig: vinetas[i], palabras: enPalabras(pt, t) });
       });
-      palabras = $$('.palabra', frase);
+      frase.classList.add('visualmente-oculto');
+      caja.replaceWith(marco);
+    } else {
+      palabras = enPalabras(frase, texto);
     }
-    vinetas = $$('.vinetas figure', manifiesto);
+
+    zoom = document.createElement('div');
+    zoom.className = 'manifiesto__zoom';
+    zoom.setAttribute('aria-hidden', 'true');
+    zoom.innerHTML = '<img src="img/grafica/vineta-rio-grande.webp" alt="" decoding="async"><div class="manifiesto__zoom-papel"></div>';
+    contMan.appendChild(zoom);
+  }
+
+  const limitar = (v) => Math.min(1, Math.max(0, v));
+  const suave = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+  function pintarManifiesto() {
+    const p = progreso(manifiesto);
+    const Z0 = 0.64, Z1 = 0.9; // tramo del zoom y tramo final (atravesar)
+
+    if (VARIANTE === 'intercalados') {
+      const fin = 0.6, tramo = fin / pares.length;
+      const actual = Math.min(pares.length - 1, Math.floor(p / tramo));
+      pares.forEach((par, i) => {
+        const local = limitar((p - i * tramo) / tramo);
+        par.el.classList.toggle('activo', i === actual);
+        par.el.classList.toggle('paso', i < actual);
+        const hasta = Math.round(limitar(local / 0.55) * par.palabras.length);
+        par.palabras.forEach((w, k) => w.classList.toggle('tinta', i < actual || k < hasta));
+        par.fig?.classList.toggle('golpe', i < actual || local > 0.4);
+      });
+    } else {
+      const hasta = Math.round((p / 0.3) * palabras.length);
+      palabras.forEach((w, i) => w.classList.toggle('tinta', i < hasta));
+      vinetas.forEach((v, i) => v.classList.toggle('golpe', p > 0.33 + i * 0.07));
+    }
+
+    // zoom: el río sale de su lugar y crece hasta cubrir la pantalla
+    const t = limitar((p - Z0) / (Z1 - Z0));
+    const f = limitar((p - Z1) / (1 - Z1));
+    if (!zoom || !origenZoom) return;
+    if (t <= 0) {
+      zoom.style.visibility = 'hidden';
+      contMan.style.setProperty('--fuera', 1);
+      origenZoom.style.visibility = '';
+      return;
+    }
+    const e = suave(t);
+    const rc = contMan.getBoundingClientRect();
+    const ro = origenZoom.getBoundingClientRect();
+    const ini = { x: ro.left - rc.left, y: ro.top - rc.top, w: ro.width, h: ro.height };
+    const fin = { x: -rc.left, y: -rc.top, w: innerWidth, h: innerHeight };
+    const img = zoom.firstElementChild, papel = zoom.lastElementChild;
+    img.style.left = `${ini.x + (fin.x - ini.x) * e}px`;
+    img.style.top = `${ini.y + (fin.y - ini.y) * e}px`;
+    img.style.width = `${ini.w + (fin.w - ini.w) * e}px`;
+    img.style.height = `${ini.h + (fin.h - ini.h) * e}px`;
+    img.style.transform = `scale(${1 + f * 0.7})`;
+    img.style.outlineOffset = `${(1 - e) * 6}px`;
+    img.style.outlineWidth = `${(1 - e) * 3}px`;
+    Object.assign(papel.style, { left: `${fin.x}px`, top: `${fin.y}px`, width: `${fin.w}px`, height: `${fin.h}px`, opacity: f });
+    zoom.style.visibility = 'visible';
+    origenZoom.style.visibility = 'hidden';
+    contMan.style.setProperty('--fuera', (1 - e).toFixed(3));
   }
 
   /* ---------- C. cintas: estrellas que giran y frenan al pasar el mouse ---------- */
@@ -155,12 +252,7 @@
       c.cinta.style.transform = `translate3d(${c.desplazamiento}px,0,0)`;
     });
 
-    if (manifiesto && palabras.length) {
-      const p = progreso(manifiesto);
-      const hasta = Math.round((p / 0.55) * palabras.length);
-      palabras.forEach((w, i) => w.classList.toggle('tinta', i < hasta));
-      vinetas.forEach((v, i) => v.classList.toggle('golpe', p > 0.58 + i * 0.09));
-    }
+    if (manifiesto) pintarManifiesto();
 
     if (pasos && fichasPasos.length) {
       const p = progreso(pasos);
