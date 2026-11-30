@@ -153,9 +153,12 @@ function tapaHTML(b) {
 
 function fichaHTML(b, conTitulo) {
   const titulo = conTitulo ? `<h3 class="titulo-medio ficha__titulo">${escapar(b.titulo)}</h3>` : '';
+  // girar la ficha: una flecha en el lado derecho (reseña / volver al frente)
   const acciones = (reverso) => `
+    <button type="button" class="ficha__girar" data-accion="voltear" aria-label="${reverso ? 'Volver al frente' : 'Ver reseña'}" title="${reverso ? 'Volver al frente' : 'Ver reseña'}">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="${reverso ? 'transform:scaleX(-1)' : ''}"><path d="M4 19c1-7 6-11 14-11" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M14 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>
+    </button>
     <div class="ficha__acciones">
-      <button type="button" class="boton boton--tinta boton--chico" data-accion="voltear">${reverso ? 'Volver al frente' : 'Ver reseña'}</button>
       <button type="button" class="boton boton--cta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
     </div>`;
 

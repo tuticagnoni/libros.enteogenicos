@@ -285,7 +285,6 @@ a:hover { color: var(--rojo); }
   font-family: var(--f-titulo); font-stretch: 58%; font-weight: 900;
   font-size: clamp(34px, 6vw, 58px); line-height: .95; text-transform: uppercase;
 }
-.ver-todo__cuenta { font-family: var(--f-maquina); font-weight: 700; font-size: 18px; }
 .ver-todo:hover, .ver-todo:focus-visible {
   background: var(--tinta); color: var(--kraft);
   box-shadow: 8px 8px 0 var(--rojo); transform: translate(-3px, -3px);
@@ -334,8 +333,9 @@ a:hover { color: var(--rojo); }
   background-repeat: no-repeat, repeat;
   border: 3px solid var(--tinta); border-top: 0;
   box-shadow: 6px 6px 0 var(--tinta);
-  padding: 16px 14px 18px;
+  padding: 16px 64px 18px 14px;
   margin-bottom: 18px;
+  position: relative;
 }
 .ficha[hidden] { display: none; }
 /* "Ver reseña": la ficha gira sobre su eje como una tarjeta de verdad */
@@ -360,7 +360,18 @@ a:hover { color: var(--rojo); }
   display: inline-block; margin-top: 6px; background: var(--tinta); color: var(--papel-ficha);
   padding: 2px 8px; font-family: var(--f-ui); font-size: 12px; font-weight: 700; line-height: 1.6;
 }
-.ficha__acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.ficha__acciones { display: grid; gap: 8px; margin-top: 16px; }
+/* flecha para dar vuelta la ficha, pegada al lado derecho */
+.ficha__girar {
+  position: absolute; right: 10px; top: 50%; margin-top: -24px;
+  width: 44px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--papel-ficha); color: var(--tinta); border: 3px solid var(--tinta); cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, color .12s ease;
+}
+.ficha__girar:hover, .ficha__girar:focus-visible {
+  background: var(--tinta); color: var(--kraft); box-shadow: 4px 4px 0 var(--rojo); transform: translate(-2px, -2px);
+}
+.ficha__girar:active { background: var(--tinta); color: var(--kraft); box-shadow: 0 0 0 var(--rojo); transform: translate(2px, 2px); }
 .ficha__resena { font-family: var(--f-maquina); font-size: 15px; line-height: 26px; }
 .ficha__resena p { margin: 0 0 12px; }
 .ficha__mas { display: inline-block; margin-top: 4px; font-family: var(--f-ui); font-size: 14px; font-weight: 700; }
@@ -392,7 +403,7 @@ a:hover { color: var(--rojo); }
     background-image:
       linear-gradient(var(--rojo), var(--rojo)),
       repeating-linear-gradient(transparent 0 31px, rgba(22,16,10,.14) 31px 32px);
-    padding: 30px 34px 34px; min-height: 560px; margin: 0;
+    padding: 30px 96px 34px 34px; min-height: 560px; margin: 0;
     display: flex; flex-direction: column;
   }
   .panel .ficha__frente { grid-template-columns: 260px minmax(0, 1fr); gap: 34px; }
@@ -401,6 +412,8 @@ a:hover { color: var(--rojo); }
   .panel .ficha__datos { margin-top: 18px; font-size: 17px; line-height: 32px; display: grid; grid-template-columns: 110px minmax(0, 1fr); }
   .panel .ficha__datos dd { margin: 0; }
   .panel .ficha__acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .panel .ficha__girar { right: 22px; width: 56px; height: 64px; margin-top: -32px; }
+  .panel .ficha__girar svg { width: 30px; height: 30px; }
   .panel .ficha__resena { font-size: 18px; line-height: 32px; max-width: 62ch; }
 }
 
