@@ -21,6 +21,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/sitio.css">
+  <link rel="stylesheet" href="css/movimiento.css">
+  <!-- animaciones: solo si la persona no pidió reducir movimiento -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');</script>
 </head>
 
 <body data-pagina="inicio">
@@ -64,7 +67,7 @@
     <section class="hero contenedor" aria-labelledby="titulo-sitio">
       <div class="hero__grilla">
         <div>
-          <h1 id="titulo-sitio" class="titulo-grabado hero__titulo"><span>Libros</span> <span class="hero__titulo-largo">Enteogénicos</span></h1>
+          <h1 id="titulo-sitio" class="titulo-grabado hero__titulo" aria-label="Libros Enteogénicos"><span>Libros</span> <span class="hero__titulo-largo">Enteogénicos</span></h1>
           <div>
             <p class="hero__texto">Editorial artesanal. Imprimimos, cosemos y hacemos circular saberes sobre plantas sagradas, hongos y conciencia.</p>
             <div class="hero__acciones">
@@ -79,8 +82,10 @@
           <svg class="sello" viewBox="0 0 170 170" role="img" aria-label="Sello: edición artesanal">
             <defs><path id="circulo-sello" d="M85 85 m -62 0 a 62 62 0 1 1 124 0 a 62 62 0 1 1 -124 0"/></defs>
             <circle cx="85" cy="85" r="82" fill="#c23a22"/>
+            <g class="sello__aro">
             <circle cx="85" cy="85" r="76" fill="none" stroke="#16100a" stroke-width="2"/>
             <text font-family="Anybody, sans-serif" font-size="15" font-weight="800" letter-spacing="2.4" fill="#16100a" style="font-stretch:80%"><textPath href="#circulo-sello">EDICIÓN ARTESANAL ✶ EDICIÓN ARTESANAL ✶</textPath></text>
+            </g>
             <path d="M73 49h24v12h12v12h12v24h-12v12h-12v12h-24v-12h-12v-12h-12v-24h12v-12h12z" fill="#16100a"/>
             <circle cx="85" cy="85" r="9" fill="#c23a22"/>
           </svg>
@@ -199,5 +204,6 @@
   </dialog>
 
   <script src="js/fichero.js"></script>
+  <script src="js/movimiento.js"></script>
 </body>
 </html>
