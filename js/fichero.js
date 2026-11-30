@@ -232,6 +232,14 @@ function mostrarEnPanel(id) {
     solapa.setAttribute('aria-pressed', String(activo));
   });
   $('#panel').innerHTML = `<div class="ficha">${fichaHTML(b, true)}</div>`;
+  animarLlegada($('#panel .ficha'));
+}
+
+// la ficha nueva entra con la animación de entrada (si hay movimiento)
+function animarLlegada(ficha) {
+  if (!ficha || !document.documentElement.classList.contains('mov')) return;
+  ficha.classList.add('ficha--llega');
+  ficha.addEventListener('animationend', () => ficha.classList.remove('ficha--llega'), { once: true });
 }
 
 /* "Ver reseña": media vuelta, se cambia la cara y termina de girar */
@@ -283,6 +291,7 @@ function abrir(id) {
   }
   estado.reverso = false;
   pintarMazo();
+  if (!escritorio && estado.abierto) animarLlegada($('#mazo .ficha'));
   if (!escritorio && estado.abierto) {
     const solapa = document.querySelector(`.solapa[data-id="${CSS.escape(id)}"]`);
     solapa?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
