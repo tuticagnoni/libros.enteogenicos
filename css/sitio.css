@@ -655,3 +655,7 @@ main, .cinta-marco { overflow-x: clip; }
 /* biblioteca: el texto puede achicarse, la imagen nunca empuja hacia afuera */
 .biblioteca__caja > div { min-width: 0; }
 .biblioteca { padding-top: 64px; }
+
+/* subtexto del hero: tres renglones parejos, sin palabra huérfana */
+.hero__texto { text-wrap: balance; }
+@media (min-width: 900px) { .hero__texto { max-width: 40ch; } }
