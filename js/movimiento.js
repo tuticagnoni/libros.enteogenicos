@@ -126,6 +126,14 @@
     cinta.classList.add('js');
     // estrella dibujada (centrada de verdad, para que gire sin bailar)
     $$(':scope > span', cinta).forEach((s) => { s.innerHTML = s.innerHTML.replace(/✶/g, estrella); });
+    // siempre completa: copias suficientes para cubrir el ancho más una de reserva
+    const molde = cinta.firstElementChild;
+    const completar = () => {
+      const ancho = molde.offsetWidth || 1;
+      while (cinta.children.length * ancho < franja.offsetWidth + ancho * 2) cinta.appendChild(molde.cloneNode(true));
+    };
+    completar();
+    addEventListener('resize', completar);
     const fina = franja.classList.contains('oficio--fina');
     const c = { franja, cinta, sentido: fina ? 1 : -1, base: fina ? 0.55 : 0.7, desplazamiento: 0, velocidad: 0.7 };
     c.objetivo = c.base;
@@ -133,14 +141,12 @@
     franja.addEventListener('pointerleave', () => { c.objetivo = c.base; });
     return c;
   }).filter(Boolean);
-  // la cinta roja se mete a medias debajo del manifiesto, como debajo de una hoja
-  const cintaRoja = cintas.find((c) => c.sentido === -1 && manifiesto);
 
   /* ---------- un solo bucle para todo lo que depende del scroll ---------- */
   function cuadro() {
     cintas.forEach((c) => {
       c.velocidad += (c.objetivo - c.velocidad) * 0.06;
-      const mitad = c.cinta.scrollWidth / 2;
+      const mitad = c.cinta.firstElementChild.offsetWidth; // largo de una copia
       c.desplazamiento += c.sentido * c.velocidad;
       if (mitad) {
         if (c.desplazamiento <= -mitad) c.desplazamiento += mitad;
@@ -148,12 +154,6 @@
       }
       c.cinta.style.transform = `translate3d(${c.desplazamiento}px,0,0)`;
     });
-    if (cintaRoja) {
-      // 0 cuando la cinta está abajo de la pantalla, 1 cuando llega arriba
-      const r = cintaRoja.franja.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, 1 - r.top / innerHeight));
-      cintaRoja.franja.style.translate = `0 ${(p * r.height * 0.45).toFixed(1)}px`;
-    }
 
     if (manifiesto && palabras.length) {
       const p = progreso(manifiesto);

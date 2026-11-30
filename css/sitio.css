@@ -216,14 +216,16 @@ a:hover { color: var(--rojo); }
 @media (prefers-reduced-motion: reduce) { .oficio__cinta { animation: none; } }
 /* las cintas van unos grados en diagonal; un poco más anchas para que no se vean los bordes */
 main, .cinta-marco { overflow-x: clip; }
-.oficio { position: relative; z-index: 1; width: 106%; margin-left: -3%; rotate: -2deg; }
+/* inclinadas 6°: más anchas para que no se vean las puntas, y con aire arriba y abajo */
+.oficio { position: relative; z-index: 3; width: 112%; margin-left: -6%; rotate: -6deg; margin-top: calc(74px + 5vw); margin-bottom: 0; }
 /* cinta finita verde, arriba del pie, en sentido contrario */
 .oficio--fina {
-  margin-top: 72px; background: var(--verde); color: var(--kraft);
-  border-block-width: 4px; font-size: clamp(18px, 2.6vw, 24px); padding: 8px 0; rotate: 1.5deg;
+  margin-top: calc(56px + 5vw); margin-bottom: 5vw; background: var(--verde); color: var(--kraft);
+  border-block-width: 4px; font-size: clamp(18px, 2.6vw, 24px); padding: 8px 0; rotate: 6deg;
 }
 .oficio--fina .oficio__cinta { animation-direction: reverse; animation-duration: 46s; }
-.cinta-marco + .pie { margin-top: 36px; }
+.cinta-marco { padding-block: 2px; }
+.cinta-marco + .pie { margin-top: 24px; }
 
 /* ---------- manifiesto ---------- */
 .manifiesto { position: relative; z-index: 2; background: var(--tinta); color: var(--kraft); padding: 80px 0 90px; }
@@ -498,6 +500,14 @@ main, .cinta-marco { overflow-x: clip; }
   font-family: var(--f-titulo); font-stretch: 68%; font-weight: 900; font-size: 19px; text-transform: uppercase;
 }
 .suscribir__estado { font-family: var(--f-ui); font-size: 14px; min-height: 1.4em; margin-top: 8px; }
+.pie__redes { gap: 14px; }
+.pie__redes a {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  border: 3px solid var(--kraft); color: var(--kraft);
+  transition: background-color .12s ease, color .12s ease, transform .12s ease;
+}
+.pie__redes a:hover, .pie__redes a:focus-visible { background: var(--rojo); border-color: var(--rojo); color: var(--tinta); }
+.pie__redes a:active { transform: translate(2px, 2px); }
 .pie__datos { margin-top: 28px; padding-top: 18px; border-top: 3px solid var(--kraft); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
 .pie__datos p { margin: 0; }
 .pie__desde {
