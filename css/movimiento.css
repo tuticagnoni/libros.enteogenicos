@@ -214,3 +214,20 @@
   .pasos--historia .pasos__lista li:nth-child(1) { --x: calc(-1 * min(400px, 29vw)); }
   .pasos--historia .pasos__lista li:nth-child(3) { --x: min(400px, 29vw); }
 }
+
+/* grabados del manifiesto: un toque más grandes */
+@media (min-width: 900px) {
+  .manifiesto--historia .vinetas { max-width: min(100%, calc(4 * (100vh - 380px))); }
+}
+@media (max-width: 899px) {
+  .manifiesto--historia .vinetas { max-width: min(100%, calc(100svh - 270px)); }
+}
+
+/* al pasar el mouse, el grabado se levanta del papel con la sombra roja corrida (como los botones) */
+@media (hover: hover) {
+  .vinetas img { transition: transform .25s cubic-bezier(.3, 1.5, .5, 1), box-shadow .25s ease; }
+  .vinetas figure.golpe:hover img, .vinetas figure:hover img {
+    transform: translate(-6px, -6px) rotate(-2.5deg); box-shadow: 12px 12px 0 var(--rojo);
+  }
+  .vinetas figure:nth-child(even):hover img { transform: translate(-6px, -6px) rotate(2.5deg); }
+}
