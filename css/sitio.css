@@ -214,9 +214,19 @@ a:hover { color: var(--rojo); }
 .oficio__cinta span { flex: none; padding-right: .35em; }
 @keyframes cinta { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .oficio__cinta { animation: none; } }
+/* las cintas van unos grados en diagonal; un poco más anchas para que no se vean los bordes */
+main, .cinta-marco { overflow-x: clip; }
+.oficio { position: relative; z-index: 1; width: 106%; margin-left: -3%; rotate: -2deg; }
+/* cinta finita verde, arriba del pie, en sentido contrario */
+.oficio--fina {
+  margin-top: 72px; background: var(--verde); color: var(--kraft);
+  border-block-width: 4px; font-size: clamp(18px, 2.6vw, 24px); padding: 8px 0; rotate: 1.5deg;
+}
+.oficio--fina .oficio__cinta { animation-direction: reverse; animation-duration: 46s; }
+.cinta-marco + .pie { margin-top: 36px; }
 
 /* ---------- manifiesto ---------- */
-.manifiesto { position: relative; background: var(--tinta); color: var(--kraft); padding: 80px 0 90px; }
+.manifiesto { position: relative; z-index: 2; background: var(--tinta); color: var(--kraft); padding: 80px 0 90px; }
 .manifiesto::before {
   content: ""; position: absolute; inset: 0;
   background: url(../img/grafica/grano-claro.png) 0 0 / 512px 512px; opacity: .7; pointer-events: none;
@@ -488,6 +498,12 @@ a:hover { color: var(--rojo); }
   font-family: var(--f-titulo); font-stretch: 68%; font-weight: 900; font-size: 19px; text-transform: uppercase;
 }
 .suscribir__estado { font-family: var(--f-ui); font-size: 14px; min-height: 1.4em; margin-top: 8px; }
+.pie__datos { margin-top: 28px; padding-top: 18px; border-top: 3px solid var(--kraft); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
+.pie__datos p { margin: 0; }
+.pie__desde {
+  margin-bottom: 6px !important; font-family: var(--f-titulo); font-stretch: 62%; font-weight: 900;
+  font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--rojo-claro);
+}
 .pie__enlaces { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; font-family: var(--f-ui); font-size: 15px; }
 .pie__firma { font-family: var(--f-ui); font-size: 13px; opacity: .85; }
 @media (min-width: 900px) { .pie .contenedor { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; } }

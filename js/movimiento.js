@@ -118,30 +118,41 @@
     vinetas = $$('.vinetas figure', manifiesto);
   }
 
-  /* ---------- C. cinta ---------- */
-  /* ---------- C. cinta: estrellas que giran y frena al pasar el mouse ---------- */
-  const cinta = $('.oficio__cinta');
-  let desplazamiento = 0, velocidad = 0.7, objetivo = 0.7;
-  if (cinta) {
+  /* ---------- C. cintas: estrellas que giran y frenan al pasar el mouse ---------- */
+  const estrella = '<svg class="estrella" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10L2.2-5.3 7.1-7.1 5.3-2.2 10 0 5.3 2.2 7.1 7.1 2.2 5.3 0 10-2.2 5.3-7.1 7.1-5.3 2.2-10 0-5.3-2.2-7.1-7.1-2.2-5.3Z" fill="currentColor"/></svg>';
+  const cintas = $$('.oficio').map((franja) => {
+    const cinta = $('.oficio__cinta', franja);
+    if (!cinta) return null;
     cinta.classList.add('js');
-    $$('span', cinta).forEach((s) => {
-      // estrella dibujada (centrada de verdad, para que gire sin bailar)
-      const estrella = '<svg class="estrella" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10L2.2-5.3 7.1-7.1 5.3-2.2 10 0 5.3 2.2 7.1 7.1 2.2 5.3 0 10-2.2 5.3-7.1 7.1-5.3 2.2-10 0-5.3-2.2-7.1-7.1-2.2-5.3Z" fill="currentColor"/></svg>';
-      s.innerHTML = s.innerHTML.replace(/✶/g, estrella);
-    });
-    const franja = cinta.closest('.oficio');
-    franja.addEventListener('pointerenter', () => { objetivo = 0.12; });
-    franja.addEventListener('pointerleave', () => { objetivo = 0.7; });
-  }
+    // estrella dibujada (centrada de verdad, para que gire sin bailar)
+    $$(':scope > span', cinta).forEach((s) => { s.innerHTML = s.innerHTML.replace(/✶/g, estrella); });
+    const fina = franja.classList.contains('oficio--fina');
+    const c = { franja, cinta, sentido: fina ? 1 : -1, base: fina ? 0.55 : 0.7, desplazamiento: 0, velocidad: 0.7 };
+    c.objetivo = c.base;
+    franja.addEventListener('pointerenter', () => { c.objetivo = 0.12; });
+    franja.addEventListener('pointerleave', () => { c.objetivo = c.base; });
+    return c;
+  }).filter(Boolean);
+  // la cinta roja se mete a medias debajo del manifiesto, como debajo de una hoja
+  const cintaRoja = cintas.find((c) => c.sentido === -1 && manifiesto);
 
   /* ---------- un solo bucle para todo lo que depende del scroll ---------- */
   function cuadro() {
-    if (cinta) {
-      velocidad += (objetivo - velocidad) * 0.06;
-      desplazamiento -= velocidad;
-      const mitad = cinta.scrollWidth / 2;
-      if (mitad && -desplazamiento >= mitad) desplazamiento += mitad;
-      cinta.style.transform = `translate3d(${desplazamiento}px,0,0)`;
+    cintas.forEach((c) => {
+      c.velocidad += (c.objetivo - c.velocidad) * 0.06;
+      const mitad = c.cinta.scrollWidth / 2;
+      c.desplazamiento += c.sentido * c.velocidad;
+      if (mitad) {
+        if (c.desplazamiento <= -mitad) c.desplazamiento += mitad;
+        if (c.desplazamiento > 0) c.desplazamiento -= mitad;
+      }
+      c.cinta.style.transform = `translate3d(${c.desplazamiento}px,0,0)`;
+    });
+    if (cintaRoja) {
+      // 0 cuando la cinta está abajo de la pantalla, 1 cuando llega arriba
+      const r = cintaRoja.franja.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - r.top / innerHeight));
+      cintaRoja.franja.style.translate = `0 ${(p * r.height * 0.45).toFixed(1)}px`;
     }
 
     if (manifiesto && palabras.length) {
@@ -163,7 +174,7 @@
   /* ---------- C. títulos que "tiemblan" como grabado impreso a mano ---------- */
   const turbulencia = $('#aspero feTurbulence');
   if (turbulencia) {
-    const semillas = [3, 9];
+    const semillas = [3, 8, 13];
     let n = 0;
     setInterval(() => {
       if (document.hidden) return;

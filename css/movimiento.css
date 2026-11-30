@@ -49,7 +49,7 @@
 .mov .hero__acciones { animation-delay: .9s; }
 @keyframes sube { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
-.mov .oficio { animation: cinta-entra .7s cubic-bezier(.2, .8, .2, 1) 1.2s both; }
+.mov .oficio:not(.oficio--fina) { animation: cinta-entra .7s cubic-bezier(.2, .8, .2, 1) 1.2s both; }
 @keyframes cinta-entra { from { transform: translateX(30%) rotate(1.5deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .mov .oficio__cinta.js { animation: none; will-change: transform; }
 /* las estrellitas de la cinta giran muy suave */
