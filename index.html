@@ -33,6 +33,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"></feTurbulence>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
     </filter>
+    <!-- el mismo temblor de taco, para los grabados (un poco más fino) -->
+    <filter id="aspero-img" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
   </svg>
 
   <header class="encabezado">

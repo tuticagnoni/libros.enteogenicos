@@ -171,3 +171,6 @@
 @media (prefers-reduced-motion: reduce) {
   .manifiesto--historia, .pasos--historia { height: auto; }
 }
+
+/* C. los grabados tiemblan como los títulos (las tapas de libros no) */
+.mov .hero__grabado img, .mov .vinetas img, .mov .biblioteca__caja img { filter: url(#aspero-img); }

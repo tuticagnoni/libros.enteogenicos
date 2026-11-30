@@ -172,13 +172,15 @@
   requestAnimationFrame(cuadro);
 
   /* ---------- C. títulos que "tiemblan" como grabado impreso a mano ---------- */
-  const turbulencia = $('#aspero feTurbulence');
-  if (turbulencia) {
+  // títulos y grabados tiemblan juntos, como impresos a mano
+  const turbulencias = $$('#aspero feTurbulence, #aspero-img feTurbulence');
+  if (turbulencias.length) {
     const semillas = [3, 8, 13];
     let n = 0;
     setInterval(() => {
       if (document.hidden) return;
-      turbulencia.setAttribute('seed', semillas[n++ % semillas.length]);
+      const semilla = semillas[n++ % semillas.length];
+      turbulencias.forEach((t) => t.setAttribute('seed', semilla));
     }, 520);
   }
 
