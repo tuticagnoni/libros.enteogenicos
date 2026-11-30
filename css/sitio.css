@@ -567,7 +567,7 @@ main, .cinta-marco { overflow-x: clip; }
   .hero__acciones { margin-top: clamp(14px, 2.6vh, 28px); }
   /* el grabado se achica con el alto de la pantalla para que todo el hero se vea de una */
   .hero__grabado { width: min(40vw, calc(100vh - 190px), 540px); min-width: 320px; }
-  .sello { width: clamp(118px, 17vh, 170px); height: clamp(118px, 17vh, 170px); left: clamp(-62px, -4vw, -40px); bottom: 10%; }
+  .sello { width: clamp(118px, 17vh, 170px); height: clamp(118px, 17vh, 170px); left: auto; right: clamp(-64px, -4vw, -36px); bottom: -28px; }
 
   .manifiesto__frase { font-size: clamp(30px, min(4.2vw, 7vh), 62px); }
   .manifiesto--historia .vinetas { max-width: min(100%, calc(4 * (100vh - 430px))); }
@@ -583,4 +583,55 @@ main, .cinta-marco { overflow-x: clip; }
   .ver-todo__texto { font-size: clamp(34px, min(4vw, 7vh), 58px); }
   .pie__lema { font-size: clamp(64px, min(8vw, 14vh), 120px); }
   .pie__lema-sub { font-size: clamp(24px, min(2.8vw, 4.6vh), 44px); }
+}
+
+/* ==========================================================
+   CORRECCIONES (pestaña 2)
+   ========================================================== */
+
+/* hero: todo centrado y junto; el bloque de texto se alinea a la derecha, contra el grabado */
+@media (min-width: 900px) {
+  .hero__grilla { grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  .hero__grilla > div:first-child { justify-content: center; align-items: flex-end; text-align: right; gap: 0; }
+  .hero__texto { margin-left: auto; }
+  .hero__acciones { justify-content: flex-end; }
+}
+
+/* la cinta roja deja aire claro abajo, como separador antes del manifiesto */
+.oficio:not(.oficio--fina) { margin-bottom: calc(32px + 6.5vw); }
+
+/* manifiesto centrado */
+.manifiesto__frase { margin-inline: auto; text-align: center; }
+.vinetas { margin-inline: auto; }
+
+/* cómo pedir: números con el estilo de "Hecho a mano" */
+.pasos__num {
+  color: var(--tinta); font-stretch: 54%; text-shadow: 4px 3px 0 var(--rojo);
+  filter: url(#aspero);
+}
+
+/* biblioteca: más grande; en celular la imagen ocupa el ancho del texto */
+.biblioteca__caja img { max-width: none; }
+.biblioteca__caja h2 { font-size: clamp(52px, 13vw, 64px); }
+.biblioteca__caja p { font-size: 20px; }
+@media (min-width: 900px) {
+  /* en escritorio la imagen tiene el alto del bloque de texto */
+  .biblioteca__caja { display: flex; justify-content: center; align-items: stretch; gap: 48px; }
+  /* el alto lo iguala js/fichero.js al del bloque de texto; esto es el respaldo */
+  .biblioteca__caja img { flex: none; width: clamp(260px, 26vw, 360px); height: auto; align-self: center; aspect-ratio: 1; }
+  .biblioteca__caja > div { max-width: 640px; }
+  .biblioteca__caja h2 { font-size: clamp(52px, min(5.2vw, 9vh), 72px); }
+}
+
+/* pie: primero la suscripción a todo el ancho; abajo "Hecho a mano" y los datos */
+.pie__novedades { padding-bottom: 40px; border-bottom: 3px solid var(--kraft); }
+.pie__novedades .suscribir label { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3; max-width: 34ch; }
+.pie__datos { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (min-width: 900px) {
+  .pie .contenedor { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px 56px; }
+  .pie__novedades { grid-column: 1 / -1; }
+  .pie__novedades .suscribir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 56px; align-items: center; }
+  .pie__novedades .suscribir label { margin: 0; }
+  .pie__novedades .suscribir__estado { grid-column: 2; }
+  .pie__info { align-self: end; }
 }

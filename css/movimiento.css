@@ -174,3 +174,20 @@
 
 /* C. los grabados tiemblan como los títulos (las tapas de libros no) */
 .mov .hero__grabado img, .mov .vinetas img, .mov .biblioteca__caja img { filter: url(#aspero-img); }
+
+/* cómo pedir en celular: las fichas una debajo de la otra (se pisan apenas, el texto se ve) */
+@media (max-width: 899px) {
+  .pasos--historia { height: 230vh; }
+  .pasos__escena { padding-block: 56px 24px; }
+  .pasos--historia .pasos__lista { padding-top: 28px; justify-items: stretch; }
+  .pasos--historia .pasos__lista li {
+    grid-area: auto; width: auto; min-height: 0; padding: 14px 18px 18px !important;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .pasos--historia .pasos__lista li + li { margin-top: -10px; }
+  .pasos--historia .pasos__lista li:nth-child(1) { --x: -4px; --y: 0px; --r: -2deg; }
+  .pasos--historia .pasos__lista li:nth-child(2) { --x: 6px;  --y: 0px; --r: 1.5deg; }
+  .pasos--historia .pasos__lista li:nth-child(3) { --x: -2px; --y: 0px; --r: -1deg; }
+  .pasos--historia .pasos__num { font-size: 76px; flex: none; }
+  .pasos--historia .pasos__lista p { margin: 0; font-size: 19px; }
+}

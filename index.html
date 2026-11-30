@@ -169,16 +169,18 @@
   <!-- PIE -->
   <footer class="pie" id="suscribite">
     <div class="contenedor">
+      <div class="pie__novedades">
+          <form class="suscribir" id="form-suscribir">
+            <label for="mail-suscribir">Enterate de los nuevos títulos de la editorial y recibí contenido exclusivo.</label>
+            <div class="suscribir__fila">
+              <input id="mail-suscribir" type="email" name="email" placeholder="tu@mail.com" required autocomplete="email">
+              <button type="submit">Suscribirme</button>
+            </div>
+            <p class="suscribir__estado" id="suscribir-estado" aria-live="polite"></p>
+          </form>
+      </div>
       <p class="pie__lema">Hecho a mano<span class="pie__lema-sub">desde la orilla del Paraná</span></p>
-      <div>
-        <form class="suscribir" id="form-suscribir">
-          <label for="mail-suscribir">Enterate de los nuevos títulos de la editorial y recibí contenido exclusivo.</label>
-          <div class="suscribir__fila">
-            <input id="mail-suscribir" type="email" name="email" placeholder="tu@mail.com" required autocomplete="email">
-            <button type="submit">Suscribirme</button>
-          </div>
-          <p class="suscribir__estado" id="suscribir-estado" aria-live="polite"></p>
-        </form>
+      <div class="pie__info">
         <div class="pie__datos">
           <p class="pie__desde">Editorial artesanal desde 2017</p>
           <p>Libros cosidos a mano en Rosario, Santa Fe</p>

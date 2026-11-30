@@ -383,6 +383,21 @@ function copiarAlias(e) {
   }
 }
 
+/* ---------- biblioteca: en escritorio la imagen tiene el alto del texto ---------- */
+function igualarBiblioteca() {
+  const img = document.querySelector('.biblioteca__caja img');
+  const texto = img?.nextElementSibling;
+  if (!img || !texto) return;
+  const ajustar = () => {
+    if (!ESCRITORIO.matches) { img.style.width = img.style.height = ''; return; }
+    const alto = texto.offsetHeight;
+    img.style.width = img.style.height = `${alto}px`;
+  };
+  ajustar();
+  new ResizeObserver(ajustar).observe(texto);
+  ESCRITORIO.addEventListener('change', ajustar);
+}
+
 /* ---------- arranque ---------- */
 function eventos() {
   const menuBoton = $('.menu-boton');
@@ -440,6 +455,7 @@ function eventos() {
 
 async function iniciar() {
   eventos();
+  igualarBiblioteca();
   try {
     estado.libros = await cargarLibros();
   } catch (e) {
