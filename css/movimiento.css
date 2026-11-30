@@ -191,3 +191,23 @@
   .pasos--historia .pasos__num { font-size: 76px; flex: none; }
   .pasos--historia .pasos__lista p { margin: 0; font-size: 19px; }
 }
+
+/* manifiesto en celular: grabados en dos filas, más grandes */
+@media (max-width: 899px) {
+  .manifiesto--historia .contenedor { padding-block: 28px; }
+  .manifiesto--historia .manifiesto__frase { font-size: 26px; }
+  .manifiesto--historia .vinetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px;
+    max-width: min(100%, calc(100svh - 320px));
+  }
+}
+
+/* cómo pedir: la escena mide lo que su contenido (sin hueco antes de la sección siguiente) */
+.pasos__escena { min-height: 0; padding-bottom: 32px; }
+
+/* abanico de escritorio: se cierra en pantallas angostas para no salirse */
+@media (min-width: 900px) {
+  .pasos--historia .pasos__lista li { width: min(360px, 27vw); }
+  .pasos--historia .pasos__lista li:nth-child(1) { --x: calc(-1 * min(400px, 29vw)); }
+  .pasos--historia .pasos__lista li:nth-child(3) { --x: min(400px, 29vw); }
+}

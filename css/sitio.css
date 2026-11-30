@@ -635,3 +635,23 @@ main, .cinta-marco { overflow-x: clip; }
   .pie__novedades .suscribir__estado { grid-column: 2; }
   .pie__info { align-self: end; }
 }
+
+/* ==========================================================
+   CORRECCIONES (pestaña 2, segunda tanda)
+   ========================================================== */
+@media (max-width: 899px) {
+  /* hero: subtexto más chico y todo más junto, para que entre hasta el sello */
+  .hero { padding-top: 22px; }
+  .hero__grilla { gap: 22px; }
+  .hero__texto { margin-top: 14px; padding-top: 12px; border-top-width: 5px; font-size: 15px; line-height: 1.4; max-width: none; }
+  .hero__grabado img { aspect-ratio: auto; object-fit: cover; object-position: 50% 45%; }
+  .hero__acciones { margin-top: 16px; flex-wrap: nowrap; gap: 10px; }
+  .hero__acciones .boton { flex: 1 1 0; padding-inline: 10px; min-height: 50px; font-size: 20px; }
+  .hero__grabado { width: 100%; }
+  .hero__grabado img { border-width: 8px; }
+  .sello { width: 108px; height: 108px; bottom: -26px; }
+}
+
+/* biblioteca: el texto puede achicarse, la imagen nunca empuja hacia afuera */
+.biblioteca__caja > div { min-width: 0; }
+.biblioteca { padding-top: 64px; }

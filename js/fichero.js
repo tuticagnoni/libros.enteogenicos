@@ -249,6 +249,7 @@ function voltear() {
   if (!ficha || SIN_MOVIMIENTO.matches) { cambiar(); return; }
   ficha.classList.add('ficha--ida');
   ficha.addEventListener('animationend', () => {
+    ficha.classList.remove('ficha--ida'); // en celular la ficha es la misma: si queda, vuelve a girar y desaparece
     cambiar();
     const nueva = ESCRITORIO.matches ? $('#panel .ficha') : $('#mazo .ficha');
     if (!nueva) return;
@@ -390,11 +391,13 @@ function igualarBiblioteca() {
   if (!img || !texto) return;
   const ajustar = () => {
     if (!ESCRITORIO.matches) { img.style.width = img.style.height = ''; return; }
-    const alto = texto.offsetHeight;
-    img.style.width = img.style.height = `${alto}px`;
+    const caja = img.parentElement;
+    const lado = Math.min(texto.offsetHeight, caja.clientWidth * 0.4);
+    img.style.width = img.style.height = `${Math.round(lado)}px`;
   };
   ajustar();
   new ResizeObserver(ajustar).observe(texto);
+  new ResizeObserver(ajustar).observe(img.parentElement);
   ESCRITORIO.addEventListener('change', ajustar);
 }
 
@@ -453,8 +456,31 @@ function eventos() {
   $('#copiar-alias')?.addEventListener('click', copiarAlias);
 }
 
+/* ---------- hero en celular: que entre todo, hasta el sello, en la primera pantalla ---------- */
+function ajustarHeroCelular() {
+  const figura = document.querySelector('.hero__grabado');
+  const img = figura?.querySelector('img');
+  if (!img) return;
+  let anchoPrevio = 0;
+  const ajustar = () => {
+    if (ESCRITORIO.matches) { img.style.height = ''; return; }
+    if (innerWidth === anchoPrevio) return; // la barra del navegador cambia el alto al scrollear: no reacomodar
+    anchoPrevio = innerWidth;
+    img.style.height = '';
+    // el grabado ocupa todo el ancho y se recorta de alto (centrado) para que entre hasta el sello
+    const arriba = figura.getBoundingClientRect().top + scrollY;
+    const disponible = innerHeight - arriba - 40; // 40: lo que asoma el sello por abajo
+    const ancho = figura.clientWidth;
+    img.style.height = `${Math.round(Math.max(200, Math.min(ancho, disponible)))}px`;
+  };
+  ajustar();
+  addEventListener('resize', ajustar);
+  document.fonts?.ready.then(() => { anchoPrevio = 0; ajustar(); });
+}
+
 async function iniciar() {
   eventos();
+  ajustarHeroCelular();
   igualarBiblioteca();
   try {
     estado.libros = await cargarLibros();
