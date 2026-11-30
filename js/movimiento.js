@@ -118,19 +118,27 @@
     vinetas = $$('.vinetas figure', manifiesto);
   }
 
-  /* ---------- C. cinta que acelera con el scroll ---------- */
+  /* ---------- C. cinta ---------- */
+  /* ---------- C. cinta: estrellas que giran y frena al pasar el mouse ---------- */
   const cinta = $('.oficio__cinta');
-  let desplazamiento = 0, ultimoScroll = scrollY, empuje = 0;
-  if (cinta) cinta.classList.add('js');
+  let desplazamiento = 0, velocidad = 0.7, objetivo = 0.7;
+  if (cinta) {
+    cinta.classList.add('js');
+    $$('span', cinta).forEach((s) => {
+      // estrella dibujada (centrada de verdad, para que gire sin bailar)
+      const estrella = '<svg class="estrella" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10L2.2-5.3 7.1-7.1 5.3-2.2 10 0 5.3 2.2 7.1 7.1 2.2 5.3 0 10-2.2 5.3-7.1 7.1-5.3 2.2-10 0-5.3-2.2-7.1-7.1-2.2-5.3Z" fill="currentColor"/></svg>';
+      s.innerHTML = s.innerHTML.replace(/✶/g, estrella);
+    });
+    const franja = cinta.closest('.oficio');
+    franja.addEventListener('pointerenter', () => { objetivo = 0.12; });
+    franja.addEventListener('pointerleave', () => { objetivo = 0.7; });
+  }
 
   /* ---------- un solo bucle para todo lo que depende del scroll ---------- */
   function cuadro() {
-    const dy = scrollY - ultimoScroll;
-    ultimoScroll = scrollY;
-
     if (cinta) {
-      empuje = empuje * 0.9 + Math.min(Math.abs(dy), 80) * 0.35;
-      desplazamiento -= 0.7 + empuje;
+      velocidad += (objetivo - velocidad) * 0.06;
+      desplazamiento -= velocidad;
       const mitad = cinta.scrollWidth / 2;
       if (mitad && -desplazamiento >= mitad) desplazamiento += mitad;
       cinta.style.transform = `translate3d(${desplazamiento}px,0,0)`;
@@ -155,12 +163,12 @@
   /* ---------- C. títulos que "tiemblan" como grabado impreso a mano ---------- */
   const turbulencia = $('#aspero feTurbulence');
   if (turbulencia) {
-    const semillas = [3, 8, 13];
+    const semillas = [3, 9];
     let n = 0;
     setInterval(() => {
       if (document.hidden) return;
       turbulencia.setAttribute('seed', semillas[n++ % semillas.length]);
-    }, 180);
+    }, 520);
   }
 
   /* ---------- C. mancha de tinta al apretar un botón ---------- */

@@ -52,6 +52,9 @@
 .mov .oficio { animation: cinta-entra .7s cubic-bezier(.2, .8, .2, 1) 1.2s both; }
 @keyframes cinta-entra { from { transform: translateX(30%) rotate(1.5deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .mov .oficio__cinta.js { animation: none; will-change: transform; }
+/* las estrellitas de la cinta giran muy suave */
+.estrella { display: inline-block; width: .72em; height: .72em; vertical-align: -.02em; margin-inline: .12em; animation: aro 9s linear infinite; }
+.estrella:nth-of-type(even) { animation-direction: reverse; }
 
 /* ---------- A. entradas al hacer scroll ---------- */
 /* títulos de sección: se entintan de izquierda a derecha */
