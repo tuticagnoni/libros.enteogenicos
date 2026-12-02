@@ -8,7 +8,7 @@
      Publicar en la web › hoja Libros › CSV). El precio sale de la letra de
      categoriaPrecio y la hoja Precios; para un aumento se cambia solo esa hoja.
    - Si está vacío o falla, se usa libros.json del repo. */
-const FUENTE_PLANILLA = '';
+const FUENTE_PLANILLA = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTrNjhoy_NuLpo_ZLDgasx2WWXVC4w0HtNpV8_mZJXPCMYqqhKBy1niKWw6tfpe-MayfrZASg8m2TWU/pub?gid=2129630582&single=true&output=csv';
 const FUENTE_JSON = 'libros.json';
 
 const ESCRITORIO = window.matchMedia('(min-width: 900px)');
