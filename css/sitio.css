@@ -659,3 +659,16 @@ main, .cinta-marco { overflow-x: clip; }
 /* subtexto del hero: tres renglones parejos, sin palabra huérfana */
 .hero__texto { text-wrap: balance; }
 @media (min-width: 900px) { .hero__texto { max-width: 40ch; } }
+
+/* precio en la ficha y en el pedido */
+.ficha__acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.ficha__precio {
+  font-family: var(--f-titulo); font-stretch: 60%; font-weight: 900; font-size: 30px; line-height: 1;
+  color: var(--tinta); text-shadow: 3px 2px 0 var(--rojo);
+}
+.mazo .ficha__acciones .boton { flex: 1 1 auto; }
+@media (min-width: 900px) { .panel .ficha__precio { font-size: clamp(30px, 4.6vh, 40px); } }
+.pedido__precio {
+  display: block; margin-top: 8px; font-family: var(--f-titulo); font-stretch: 60%; font-weight: 900;
+  font-size: 26px; line-height: 1; color: var(--tinta);
+}

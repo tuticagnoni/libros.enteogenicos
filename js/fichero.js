@@ -4,7 +4,9 @@
 
 /* De dónde salen los libros.
    - Si FUENTE_PLANILLA tiene un link, se lee la planilla de Google Sheets
-     (Archivo › Compartir › Publicar en la web › formato CSV).
+     "Catálogo Libros Enteogénicos", hoja Libros (Archivo › Compartir ›
+     Publicar en la web › hoja Libros › CSV). El precio sale de la letra de
+     categoriaPrecio y la hoja Precios; para un aumento se cambia solo esa hoja.
    - Si está vacío o falla, se usa libros.json del repo. */
 const FUENTE_PLANILLA = '';
 const FUENTE_JSON = 'libros.json';
@@ -95,6 +97,8 @@ function normalizarLibro(b) {
     resumenCompleto: b.resumenCompleto || b.resumenCorto || '',
     tags,
     imagen: b.imagen || '',
+    // precio: viene de la planilla ya calculado por categoría ("$35.000"); nos quedamos con el número
+    precio: Number(String(b.precio ?? '').replace(/[^\d]/g, '')) || null,
     nuevo,
     destacado
   };
@@ -113,6 +117,10 @@ async function cargarLibros() {
   const r = await fetch(FUENTE_JSON);
   const datos = await r.json();
   return datos.map(normalizarLibro).filter((b) => b.id && b.titulo);
+}
+
+function precioTexto(n) {
+  return n ? `$${n.toLocaleString('es-AR')}` : '';
 }
 
 /* ---------- filtros ---------- */
@@ -158,6 +166,7 @@ function fichaHTML(b, conTitulo) {
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="${reverso ? 'transform:scaleX(-1)' : ''}"><path d="M4 19c1-7 6-11 14-11" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M14 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>
     </button>
     <div class="ficha__acciones">
+      ${b.precio ? `<span class="ficha__precio">${precioTexto(b.precio)}</span>` : ''}
       <button type="button" class="boton boton--cta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
     </div>`;
 
@@ -304,14 +313,15 @@ function abrir(id) {
 function abrirPedido(id) {
   const b = estado.libros.find((x) => x.id === id);
   if (!b) return;
-  $('#pedido-libro').value = `${b.titulo} — ${b.autor}`;
+  const precio = precioTexto(b.precio);
+  $('#pedido-libro').value = `${b.titulo} — ${b.autor}${precio ? ` (${precio})` : ''}`;
   const texto = $('#pedido-libro-texto');
-  texto.innerHTML = `<b>${escapar(b.titulo)}</b>de ${escapar(b.autor)}`;
+  texto.innerHTML = `<b>${escapar(b.titulo)}</b>de ${escapar(b.autor)}${precio ? `<span class="pedido__precio">${precio}</span>` : ''}`;
   $('#pedido-estado').textContent = '';
   const wa = $('#pedido-whatsapp');
   if (wa) {
     wa.hidden = false; // mientras no esté el número, abre WhatsApp para elegir el contacto
-    const mensaje = `¡Hola! Quiero pedir el libro "${b.titulo}", de ${b.autor}.`;
+    const mensaje = `¡Hola! Quiero pedir el libro "${b.titulo}", de ${b.autor}${precio ? ` (${precio})` : ''}.`;
     $('#pedido-whatsapp-link').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   }
   $('#form-pedido').hidden = false;
