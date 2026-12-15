@@ -1059,3 +1059,48 @@ a.ficha__tapa:hover, a.ficha__tapa:focus-visible { transform: translate(-2px, -3
 .ficha__titulo a { color: inherit; text-decoration: none; }
 .ficha__titulo a:hover { color: var(--rojo); }
 .ficha__ver { display: block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================
+   Escala de escritorio para Nosotros y la página de cada libro:
+   cada bloque entra en la pantalla (se mide también por el alto)
+   ========================================================== */
+@media (min-width: 900px) {
+  /* muro de tapas: dos filas anchas en vez de tres altas */
+  .muro__titulo { font-size: clamp(40px, min(5vw, 8vh), 64px); margin-bottom: 20px; padding-bottom: 20px; }
+  .muro__tapas { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .muro__tapa:nth-child(n+17) { display: none; }
+  .muro__pie { padding-top: 28px; }
+
+  /* Revista Mate */
+  .mate { padding-block: clamp(40px, 7vh, 72px); margin-top: clamp(48px, 9vh, 88px); }
+  .mate__cabeza { grid-template-columns: clamp(72px, 11vh, 110px) minmax(0, 1fr); gap: 28px; padding-bottom: 20px; }
+  .mate__nombre { font-size: clamp(44px, min(6vw, 10vh), 84px); }
+  .mate__nota, .mate__nota + .mate__nota { padding-block: 24px; }
+  .mate__foto { aspect-ratio: auto; height: clamp(120px, 21vh, 220px); margin-bottom: 14px; }
+  .mate__titulo, .mate__nota:first-child .mate__titulo { font-size: clamp(22px, min(2.3vw, 4.2vh), 32px); }
+  .mate__bajada { margin-top: 10px; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mate__leer { margin-top: 10px; font-size: 14px; }
+  .mate__pie { padding-top: 20px; }
+
+  /* cinta de fotos y cierre */
+  .fotos-cinta img { height: clamp(200px, 34vh, 380px); }
+  .nos-cierre { padding-block: clamp(44px, 8vh, 80px); }
+  .nos-grabado--cierre { width: clamp(150px, 26vh, 260px); margin-bottom: 24px; }
+  .nos-cierre__titulo { font-size: clamp(44px, min(6.5vw, 11vh), 96px); }
+  .nos-cierre__acciones { margin-top: 26px; }
+
+  /* página de cada libro: la tapa nunca más alta que la pantalla */
+  .libro__volver { margin-top: 20px; font-size: 18px; }
+  .libro__cabeza { padding-block: 20px 72px; grid-template-columns: auto minmax(0, 1fr); }
+  .libro__tapa { width: min(420px, calc((100vh - 170px) * 148 / 210)); min-width: 220px; top: 24px; }
+  .libro__marcas { margin-bottom: 12px; }
+  .libro__titulo { font-size: clamp(40px, min(5.4vw, 10vh), 88px); }
+  .libro__autor { margin-top: 12px; font-size: clamp(17px, 1.6vw, 21px); }
+  .libro__ficha { margin-top: 22px; font-size: 15px; line-height: 30px; background-image: repeating-linear-gradient(transparent 0 29px, rgba(22,16,10,.14) 29px 30px); }
+  .libro__acciones { margin-top: 22px; }
+  .libro__sobre { margin-top: 40px; }
+  .libro__texto { font-size: 17px; }
+  .libro__otros .libro__subtitulo { font-size: clamp(36px, min(4.4vw, 8vh), 60px); margin-bottom: 24px; }
+  .libro__estante { grid-template-columns: repeat(4, minmax(0, 200px)); }
+  .libro__estante-titulo { font-size: 19px; }
+}
