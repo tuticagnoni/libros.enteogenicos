@@ -854,3 +854,16 @@ main, .cinta-marco { overflow-x: clip; }
 .arriba svg { transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
 .arriba:hover svg { transform: translateY(-3px); }
 @media (min-width: 900px) { .arriba { right: 28px; bottom: 28px; width: 58px; height: 58px; } }
+
+/* cinta verde: sobre fondo negro, pegada al pie */
+.cinta-marco { background: var(--tinta); margin-top: 72px; padding-block: calc(28px + 6vw); }
+.oficio--fina { margin-top: 0; margin-bottom: 0; border-color: var(--kraft); }
+.cinta-marco + .pie { margin-top: 0; }
+.pagina-nosotros .cinta-marco { margin-top: 0; }
+/* nosotros: título sin línea, publicaciones centradas, fotos a sangre */
+.muro__titulo { border-bottom: 0; padding-bottom: 0; }
+.publicaciones { align-items: center; }
+@media (min-width: 900px) { .publicaciones .nos-grabado { position: static; } }
+.nos-banda--cuatro { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+.nos-banda--cuatro img { height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 900px) { .nos-banda--cuatro { grid-template-columns: repeat(4, 1fr); } }

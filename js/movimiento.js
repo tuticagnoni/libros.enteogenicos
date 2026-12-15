@@ -145,7 +145,9 @@
     const verMuro = new IntersectionObserver((e) => {
       if (!e[0].isIntersecting) return;
       verMuro.disconnect();
-      muro.classList.add('muro--visto');
+      // esperamos a que las tapas estén cargadas, así la entrada se ve entera
+      const listas = Promise.all(lugares.filter((l) => l.offsetParent).map((l) => l.firstElementChild.decode().catch(() => {})));
+      Promise.race([listas, new Promise((r) => setTimeout(r, 2500))]).then(() => muro.classList.add('muro--visto'));
       setTimeout(() => lugares.forEach((a) => a.firstElementChild.style.removeProperty('--d')), 1800);
       setInterval(() => {
         if (document.hidden) return;
@@ -159,7 +161,7 @@
         img.classList.remove('gira'); void img.offsetWidth; img.classList.add('gira');
         setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; }, 350);
       }, 1600);
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
     verMuro.observe(muro);
   }
 
