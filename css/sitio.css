@@ -898,3 +898,6 @@ main, .cinta-marco { overflow-x: clip; }
   .mate__nota + .mate__nota { padding-left: 32px; border-left: 2px solid rgba(230, 207, 170, .35); }
   .mate__nota:first-child .mate__titulo { font-size: clamp(38px, 4.6vw, 60px); }
 }
+
+.mate__foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 18px; outline: 2px solid var(--kraft); outline-offset: 4px; transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
+.mate__nota:hover .mate__foto { transform: rotate(-1deg) scale(1.02); }
