@@ -672,3 +672,30 @@ main, .cinta-marco { overflow-x: clip; }
   display: block; margin-top: 8px; font-family: var(--f-titulo); font-stretch: 60%; font-weight: 900;
   font-size: 26px; line-height: 1; color: var(--tinta);
 }
+
+/* botón de reseña: "+ Reseña" / "× Volver" */
+.ficha__girar {
+  position: static; width: auto; height: auto; min-height: 44px; margin: 0; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-titulo); font-stretch: 62%; font-weight: 900; font-size: 19px; text-transform: uppercase;
+}
+.ficha__girar-signo {
+  display: inline-block; font-family: var(--f-ui); font-weight: 700; font-size: 26px; line-height: 1;
+  transition: transform .3s cubic-bezier(.3, 1.5, .5, 1);
+  animation: signo-a-mas .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.ficha__girar--reverso .ficha__girar-signo { transform: rotate(45deg); animation-name: signo-a-cruz; }
+@keyframes signo-a-cruz { from { transform: rotate(0); } to { transform: rotate(45deg); } }
+@keyframes signo-a-mas { from { transform: rotate(45deg); } to { transform: rotate(0); } }
+.ficha__girar:hover .ficha__girar-signo { transform: rotate(90deg); }
+.ficha__girar--reverso:hover .ficha__girar-signo { transform: rotate(135deg); }
+.ficha__acciones { margin-right: 0; }
+@media (max-width: 899px) {
+  .mazo .ficha__acciones .boton { flex: 1 1 auto; }
+  .mazo .ficha__girar { flex: 0 0 auto; }
+}
+@media (min-width: 900px) {
+  /* en escritorio sigue en la esquina inferior derecha */
+  .panel .ficha__girar { position: absolute; right: 30px; bottom: 30px; width: auto; height: auto; min-height: 52px; padding: 0 18px; font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .ficha__girar-signo { animation: none; transition: none; } }

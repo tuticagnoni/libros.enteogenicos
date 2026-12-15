@@ -160,14 +160,14 @@ function tapaHTML(b) {
 
 function fichaHTML(b, conTitulo) {
   const titulo = conTitulo ? `<h3 class="titulo-medio ficha__titulo">${escapar(b.titulo)}</h3>` : '';
-  // girar la ficha: una flecha en el lado derecho (reseña / volver al frente)
+  // girar la ficha: "+ Reseña" en el frente, "× Volver" en el reverso (el + gira hasta quedar ×)
   const acciones = (reverso) => `
-    <button type="button" class="ficha__girar" data-accion="voltear" aria-label="${reverso ? 'Volver al frente' : 'Ver reseña'}" title="${reverso ? 'Volver al frente' : 'Ver reseña'}">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="${reverso ? 'transform:scaleX(-1)' : ''}"><path d="M4 19c1-7 6-11 14-11" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M14 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>
-    </button>
     <div class="ficha__acciones">
       ${b.precio ? `<span class="ficha__precio">${precioTexto(b.precio)}</span>` : ''}
       <button type="button" class="boton boton--cta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
+      <button type="button" class="ficha__girar${reverso ? ' ficha__girar--reverso' : ''}" data-accion="voltear" aria-label="${reverso ? 'Volver al frente de la ficha' : 'Leer la reseña'}">
+        <span class="ficha__girar-signo" aria-hidden="true">+</span><span>${reverso ? 'Volver' : 'Reseña'}</span>
+      </button>
     </div>`;
 
   if (estado.reverso) {
