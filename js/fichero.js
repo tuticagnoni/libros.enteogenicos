@@ -196,6 +196,7 @@ function fichaHTML(b, conTitulo) {
 
 /* ---------- mazo ---------- */
 function pintarMazo() {
+  if (!$('#mazo')) return;
   const lista = librosVisibles();
   const escritorio = ESCRITORIO.matches;
 
@@ -452,8 +453,8 @@ function eventos() {
     if (accion.dataset.accion === 'voltear') voltear();
     if (accion.dataset.accion === 'pedir') abrirPedido(accion.dataset.id);
   };
-  $('#mazo').addEventListener('click', alTocar);
-  $('#panel').addEventListener('click', alTocar);
+  $('#mazo')?.addEventListener('click', alTocar);
+  $('#panel')?.addEventListener('click', alTocar);
 
   // escritorio: pasar el mouse (o tabular) por las solapas va cambiando el libro
   const alPasar = (e) => {
@@ -461,14 +462,14 @@ function eventos() {
     const solapa = e.target.closest('.solapa');
     if (solapa) mostrarEnPanel(solapa.dataset.id);
   };
-  $('#mazo').addEventListener('mouseover', alPasar);
-  $('#mazo').addEventListener('focusin', alPasar);
+  $('#mazo')?.addEventListener('mouseover', alPasar);
+  $('#mazo')?.addEventListener('focusin', alPasar);
 
   ESCRITORIO.addEventListener('change', pintarMazo);
 
-  $('#pedido-cerrar').addEventListener('click', cerrarPedido);
-  $('#form-pedido').addEventListener('submit', enviarPedido);
-  $('#form-suscribir').addEventListener('submit', suscribir);
+  $('#pedido-cerrar')?.addEventListener('click', cerrarPedido);
+  $('#form-pedido')?.addEventListener('submit', enviarPedido);
+  $('#form-suscribir')?.addEventListener('submit', suscribir);
   $('#copiar-alias')?.addEventListener('click', copiarAlias);
 }
 
@@ -498,6 +499,7 @@ async function iniciar() {
   eventos();
   ajustarHeroCelular();
   igualarBiblioteca();
+  if (!$('#mazo')) return; // páginas sin fichero (ej.: nosotros)
   try {
     estado.libros = await cargarLibros();
   } catch (e) {

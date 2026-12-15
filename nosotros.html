@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-26N3EMYWHJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-26N3EMYWHJ');
+  </script>
+
+  <title>Nosotros · Libros Enteogénicos</title>
+  <!-- página de prueba: no está enlazada desde el sitio y no se indexa -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Libros Enteogénicos: editorial independiente de libros cosidos a mano en Rosario, desde 2017.">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/sitio.css?v=20261215">
+  <link rel="stylesheet" href="css/movimiento.css?v=20261215">
+  <!-- animaciones: solo si la persona no pidió reducir movimiento -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');</script>
+</head>
+
+<body data-pagina="nosotros" class="pagina-nosotros">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="aspero" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="encabezado__logo" href="index.html" aria-label="Libros Enteogénicos, inicio">
+        <img src="img/grafica/logo-negro.webp" alt="Logo de Libros Enteogénicos" width="76" height="58">
+      </a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="3"/></svg>
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="index.html#biblioteca">Biblioteca</a></li>
+          <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+          <li><a href="index.html#biblioteca">Donaciones</a></li>
+          <li><a href="#suscribite">Suscribite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- HERO -->
+    <section class="contenedor nos-hero">
+      <div class="nos-hero__texto">
+        <h1 class="titulo-grabado nos-hero__titulo">Nosotros</h1>
+        <p class="nos-hero__bajada">Editorial independiente. Libros cosidos a mano en Rosario, desde 2017.</p>
+      </div>
+      <figure class="nos-foto nos-foto--hero">
+        <img src="img/nosotros/libro-cosido.webp" width="480" height="600" alt="Un libro de la editorial cosido a mano, con el lomo de hilo a la vista">
+      </figure>
+    </section>
+
+    <!-- LOS INICIOS -->
+    <section class="contenedor nos-bloque nos-inicios" aria-labelledby="titulo-inicios">
+      <p class="nos-anio" aria-hidden="true">2017</p>
+      <div class="nos-bloque__texto">
+        <h2 id="titulo-inicios" class="titulo-medio">Los inicios</h2>
+        <p>Libros Enteogénicos es una editorial independiente, fundada en 2017.</p>
+        <p class="a-completar">Texto a completar: cómo empezó la editorial, quiénes la hacen y por qué.</p>
+      </div>
+    </section>
+
+    <!-- LA CHARLA DE CÓRDOBA -->
+    <section class="contenedor nos-bloque nos-bloque--fotos" aria-labelledby="titulo-cordoba">
+      <div class="nos-bloque__texto">
+        <h2 id="titulo-cordoba" class="titulo-medio">La charla de Córdoba</h2>
+        <p class="a-completar">Texto a completar: dónde fue, de qué se habló, qué salió de ese encuentro.</p>
+      </div>
+      <div class="nos-collage">
+        <figure class="nos-foto nos-foto--a"><img src="img/nosotros/charla-hongos.webp" width="1000" height="999" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared"></figure>
+        <figure class="nos-foto nos-foto--b"><img src="img/nosotros/charla-publico.webp" width="1000" height="666" alt="Público escuchando una charla en una sala con bibliotecas"></figure>
+      </div>
+    </section>
+
+    <!-- COLUMNAS DE LA MATE -->
+    <section class="contenedor nos-bloque nos-bloque--invertido" aria-labelledby="titulo-mate">
+      <figure class="nos-foto nos-foto--c"><img src="img/nosotros/columna-mate.webp" width="596" height="556" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate"></figure>
+      <div class="nos-bloque__texto">
+        <h2 id="titulo-mate" class="titulo-medio">Columnas de la mate</h2>
+        <p class="a-completar">Texto a completar: de qué se tratan las columnas, dónde se escuchan y cada cuánto salen.</p>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="nos-cierre" aria-labelledby="titulo-cierre">
+      <div class="contenedor">
+        <h2 id="titulo-cierre" class="titulo-grabado nos-cierre__titulo">¿Te gusta lo que hacemos?</h2>
+        <div class="nos-cierre__acciones">
+          <a class="boton boton--cta" href="catalogo.html">Ver catálogo</a>
+          <a class="boton boton--claro" href="index.html#biblioteca">Biblioteca</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cinta-marco">
+  <div class="oficio oficio--fina" aria-hidden="true">
+    <div class="oficio__cinta">
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+    </div>
+  </div>
+  </div>
+
+  <footer class="pie" id="suscribite">
+    <div class="contenedor">
+      <div class="pie__novedades">
+          <form class="suscribir" id="form-suscribir">
+            <label for="mail-suscribir">Enterate de los nuevos títulos de la editorial y recibí contenido exclusivo.</label>
+            <div class="suscribir__fila">
+              <input id="mail-suscribir" type="email" name="email" placeholder="tu@mail.com" required autocomplete="email">
+              <button type="submit">Suscribirme</button>
+            </div>
+            <p class="suscribir__estado" id="suscribir-estado" aria-live="polite"></p>
+          </form>
+      </div>
+      <p class="pie__lema">Hecho a mano<span class="pie__lema-sub">desde la orilla del Paraná</span></p>
+      <div class="pie__info">
+        <div class="pie__datos">
+          <p class="pie__desde">Editorial artesanal desde 2017</p>
+          <p>Libros cosidos a mano en Rosario, Santa Fe</p>
+          <p>Pedidos: <a href="mailto:libros.enteogenicos@gmail.com">libros.enteogenicos@gmail.com</a></p>
+        </div>
+        <div class="pie__enlaces pie__redes">
+          <a href="https://www.instagram.com/libros.enteogenicos/" target="_blank" rel="noopener" aria-label="Instagram de Libros Enteogénicos" title="Instagram"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100064347323212" target="_blank" rel="noopener" aria-label="Facebook de Libros Enteogénicos" title="Facebook"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21.5v-8.1h2.7l.4-3.2h-3.1V8.2c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.8v3.2h2.7v8.1z" fill="currentColor"/></svg></a>
+        </div>
+        <p class="pie__firma">© 2026 Libros Enteogénicos. Sitio por <a href="https://tucanestudio.com" target="_blank" rel="noopener">tucan · estudio web</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/fichero.js?v=20261215"></script>
+  <script src="js/movimiento.js?v=20261215"></script>
+</body>
+</html>

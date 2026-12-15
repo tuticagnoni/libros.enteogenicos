@@ -45,7 +45,8 @@
 
   /* ---------- A. entradas al aparecer en pantalla ---------- */
   const marcar = (sel, tipo) => $$(sel).forEach((el) => { if (!el.dataset.entra) el.dataset.entra = tipo; });
-  marcar('.fichero__titulo, .pasos h2, .biblioteca h2, .pie__lema', 'tinta');
+  marcar('.fichero__titulo, .pasos h2, .biblioteca h2, .pie__lema, .nos-bloque h2, .nos-cierre__titulo', 'tinta');
+  marcar('.nos-bloque .nos-foto, .nos-anio', 'sube');
   marcar('.biblioteca__caja', 'rodillo');
   marcar('.ver-todo, .herramientas, .suscribir, .pie__enlaces', 'sube');
 
