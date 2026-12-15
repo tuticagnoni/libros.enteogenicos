@@ -117,6 +117,9 @@
       palabras = $$('.palabra', frase);
     }
     vinetas = $$('.vinetas figure', manifiesto);
+    // aviso de que hay que seguir bajando: se va cuando ya golpearon los grabados
+    const contenedor = $('.contenedor', manifiesto);
+    contenedor.insertAdjacentHTML('beforeend', '<div class="manifiesto__seguir" aria-hidden="true"><span>Seguí bajando</span><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2v24M2 17l9 10 9-10" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></div>');
   }
 
   function pintarManifiesto() {
@@ -124,6 +127,7 @@
     const hasta = Math.round((p / 0.5) * palabras.length);
     palabras.forEach((w, i) => w.classList.toggle('tinta', i < hasta));
     vinetas.forEach((v, i) => v.classList.toggle('golpe', p > 0.55 + i * 0.1));
+    manifiesto.classList.toggle('manifiesto--leido', p > 0.5);
   }
 
   /* ---------- C. cintas: estrellas que giran y frenan al pasar el mouse ---------- */
