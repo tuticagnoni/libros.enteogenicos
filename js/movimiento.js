@@ -134,6 +134,35 @@
     manifiesto.classList.toggle('manifiesto--leido', p > 0.5);
   }
 
+  /* ---------- nosotros: muro de tapas ---------- */
+  // entran dándose vuelta como cartas, en desorden; después, cada tanto una tapa gira
+  // y muestra otro libro (así en el celu, con menos lugares, pasan todas)
+  const muro = $('.muro__tapas');
+  if (muro) {
+    const lugares = $$('.muro__tapa', muro);
+    const todas = lugares.map((a) => ({ src: a.firstElementChild.getAttribute('src'), alt: a.firstElementChild.alt }));
+    lugares.forEach((a) => a.firstElementChild.style.setProperty('--d', `${(Math.random() * 0.9).toFixed(2)}s`));
+    const verMuro = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      verMuro.disconnect();
+      muro.classList.add('muro--visto');
+      setTimeout(() => lugares.forEach((a) => a.firstElementChild.style.removeProperty('--d')), 1800);
+      setInterval(() => {
+        if (document.hidden) return;
+        const visibles = lugares.filter((a) => a.offsetParent);
+        const lugar = visibles[Math.floor(Math.random() * visibles.length)];
+        const img = lugar.firstElementChild;
+        const enUso = new Set(visibles.map((a) => a.firstElementChild.getAttribute('src')));
+        const libres = todas.filter((t) => !enUso.has(t.src));
+        if (!libres.length) return;
+        const nueva = libres[Math.floor(Math.random() * libres.length)];
+        img.classList.remove('gira'); void img.offsetWidth; img.classList.add('gira');
+        setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; }, 350);
+      }, 1600);
+    }, { threshold: 0.15 });
+    verMuro.observe(muro);
+  }
+
   /* ---------- C. cintas: estrellas que giran y frenan al pasar el mouse ---------- */
   const estrella = '<svg class="estrella" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10L2.2-5.3 7.1-7.1 5.3-2.2 10 0 5.3 2.2 7.1 7.1 2.2 5.3 0 10-2.2 5.3-7.1 7.1-5.3 2.2-10 0-5.3-2.2-7.1-7.1-2.2-5.3Z" fill="currentColor"/></svg>';
   const cintas = $$('.oficio').map((franja) => {
