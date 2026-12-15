@@ -39,6 +39,8 @@
     pasos.appendChild(escena);
     pasos.classList.add('pasos--historia');
     fichasPasos = $$('.pasos__lista li', pasos);
+    // misma flecha que en el manifiesto, debajo del título, hasta que llegan las tres fichas
+    $('h2', escena)?.insertAdjacentHTML('afterend', '<div class="pasos__seguir manifiesto__seguir" aria-hidden="true"><svg width="22" height="30" viewBox="0 0 22 30"><path d="M11 2v24M2 17l9 10 9-10" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></div>');
   }
 
   /* ---------- A. entradas al aparecer en pantalla ---------- */
@@ -172,7 +174,8 @@
 
     if (pasos && fichasPasos.length) {
       const p = progreso(pasos);
-      fichasPasos.forEach((f, i) => f.classList.toggle('llego', p > 0.06 + i * 0.28));
+      fichasPasos.forEach((f, i) => f.classList.toggle('llego', p > 0.03 + i * 0.28));
+      pasos.classList.toggle('pasos--leido', p > 0.62);
     }
 
     requestAnimationFrame(cuadro);

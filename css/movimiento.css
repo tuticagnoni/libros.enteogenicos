@@ -249,3 +249,12 @@
 /* la flecha va justo debajo de la frase */
 .manifiesto__frase { position: relative; }
 .manifiesto__seguir { top: calc(100% + clamp(16px, 3vh, 28px)); bottom: auto; }
+
+/* cómo pedir: la flecha va debajo del título, por detrás de las fichas que llegan */
+.pasos__escena { position: sticky; }
+.pasos__seguir {
+  position: relative; left: auto; top: 28px; bottom: auto; transform: none;
+  margin: 0 auto -38px; height: 38px; z-index: 0; color: var(--rojo);
+}
+.pasos--historia .pasos__lista { position: relative; z-index: 1; }
+.pasos--leido .pasos__seguir { opacity: 0; }
