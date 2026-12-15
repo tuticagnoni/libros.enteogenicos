@@ -63,59 +63,110 @@
 
   <main>
     <!-- HERO -->
-    <section class="contenedor nos-hero">
-      <div class="nos-hero__texto">
-        <h1 class="titulo-grabado nos-hero__titulo">Nosotros</h1>
-        <p class="nos-hero__bajada">Editorial independiente. Libros cosidos a mano en Rosario, desde 2017.</p>
+    <section class="hero contenedor" aria-labelledby="titulo-sitio">
+      <div class="hero__grilla">
+        <div>
+          <h1 id="titulo-sitio" class="titulo-grabado hero__titulo" aria-label="Libros Enteogénicos"><span>Libros</span> <span class="hero__titulo-largo">Enteogénicos</span></h1>
+          <div>
+            <p class="hero__texto">Editorial independiente y artesanal, especializada en enteógenos, chamanismo, drogas y otras hierbas.</p>
+            <div class="hero__acciones">
+              <a class="boton boton--cta" href="catalogo.html">Ver catálogo</a>
+              <a class="boton boton--tinta" href="index.html#biblioteca">Biblioteca</a>
+            </div>
+          </div>
+        </div>
+        <figure class="hero__grabado">
+          <img src="img/grafica/grabado-aguja-e-hilo.webp" width="800" height="800" fetchpriority="high"
+               alt="Grabado de un libro cosido con aguja e hilo rojo">
+          <svg class="sello" viewBox="0 0 170 170" role="img" aria-label="Sello: edición artesanal">
+            <defs><path id="circulo-sello" d="M85 85 m -62 0 a 62 62 0 1 1 124 0 a 62 62 0 1 1 -124 0"/></defs>
+            <circle cx="85" cy="85" r="82" fill="#c23a22"/>
+            <g class="sello__aro">
+            <circle cx="85" cy="85" r="76" fill="none" stroke="#16100a" stroke-width="2"/>
+            <text font-family="Anybody, sans-serif" font-size="15" font-weight="800" letter-spacing="2.4" fill="#16100a" style="font-stretch:80%"><textPath href="#circulo-sello">EDICIÓN ARTESANAL ✶ EDICIÓN ARTESANAL ✶</textPath></text>
+            </g>
+            <path d="M73 49h24v12h12v12h12v24h-12v12h-12v12h-24v-12h-12v-12h-12v-24h12v-12h12z" fill="#16100a"/>
+            <circle cx="85" cy="85" r="9" fill="#c23a22"/>
+          </svg>
+        </figure>
       </div>
-      <img class="nos-grabado nos-grabado--hero" src="img/grafica/grabado-aguja-e-hilo.webp" width="800" height="800" alt="Grabado de un libro cosido con aguja e hilo rojo">
     </section>
 
-    <figure class="nos-banda">
-      <img src="img/nosotros/libro-cosido.webp" width="480" height="600" alt="Un libro de la editorial cosido a mano, con el lomo de hilo a la vista">
-    </figure>
-
-    <!-- LOS INICIOS -->
-    <section class="contenedor nos-bloque nos-inicios" aria-labelledby="titulo-inicios">
-      <p class="nos-anio" aria-hidden="true">2017</p>
-      <div class="nos-bloque__texto">
-        <h2 id="titulo-inicios" class="titulo-medio">Los inicios</h2>
-        <p>Libros Enteogénicos es una editorial independiente, fundada en 2017.</p>
-        <p class="a-completar">Texto a completar: cómo empezó la editorial, quiénes la hacen y por qué.</p>
+    <!-- NUESTROS LIBROS -->
+    <section class="muro" aria-labelledby="titulo-libros">
+      <div class="contenedor">
+        <h2 id="titulo-libros" class="titulo-grabado muro__titulo">Nuestros libros</h2>
+      </div>
+      <div class="muro__tapas">
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/visiones.webp" width="520" height="728" loading="lazy" alt="Tapa de Las Visiones y los Mundos"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/articulos.webp" width="520" height="728" loading="lazy" alt="Tapa de Artículos Inéditos"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/plantas-medicina.webp" width="520" height="728" loading="lazy" alt="Tapa de Plantas Medicina y Clínica Terapéutica"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/ensayos-alterados.webp" width="520" height="728" loading="lazy" alt="Tapa de Ensayos Alternativos de Conciencia"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/jaguar.webp" width="520" height="728" loading="lazy" alt="Tapa de La mirada del Jaguar"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/manjar.webp" width="520" height="728" loading="lazy" alt="Tapa de El Manjar de los Dioses"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/nueva-consc.webp" width="520" height="728" loading="lazy" alt="Tapa de La Nueva Conciencia Psicodélica"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/redoculta.webp" width="520" height="728" loading="lazy" alt="Tapa de La Red Oculta de la Vida"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/serpiente.webp" width="520" height="728" loading="lazy" alt="Tapa de La Serpiente Cósmica"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/psilocibes.webp" width="520" height="728" loading="lazy" alt="Tapa de Psilocibes"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/animales.webp" width="520" height="728" loading="lazy" alt="Tapa de Animales que se Drogan"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/cartas-del-yage.webp" width="520" height="728" loading="lazy" alt="Tapa de Cartas del Yagé"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/maria-sabina.webp" width="520" height="728" loading="lazy" alt="Tapa de Vida de María Sabina. La sabia de los hongos"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/don-juan.webp" width="520" height="728" loading="lazy" alt="Tapa de Las Enseñanzas de Don Juan"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/puertas-percepcion.webp" width="520" height="728" loading="lazy" alt="Tapa de Las Puertas de la Percepción"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/lsd.webp" width="520" height="728" loading="lazy" alt="Tapa de LSD: Mi Hijo Problemático"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/enteogenos-ciencia.webp" width="520" height="728" loading="lazy" alt="Tapa de Los Enteógenos y la Ciencia"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/pharmacophilia.webp" width="520" height="728" loading="lazy" alt="Tapa de Pharmacophilia. Los paraísos naturales"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/teonanacatl.webp" width="520" height="728" loading="lazy" alt="Tapa de Teonanácatl"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/eleusis.webp" width="520" height="728" loading="lazy" alt="Tapa de El Camino a Eleusis: Una solución al enigma de los misterios"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/phikal.webp" width="520" height="728" loading="lazy" alt="Tapa de PIHKAL"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/thikal.webp" width="520" height="728" loading="lazy" alt="Tapa de TIHKAL"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/como-cambiar-tu-mente.webp" width="520" height="728" loading="lazy" alt="Tapa de Cómo Cambiar tu Mente"></a>
+        <a class="muro__tapa" href="catalogo.html" tabindex="-1"><img src="img/portadas/ino-moxo.webp" width="520" height="728" loading="lazy" alt="Tapa de Las Tres Mitades de Ino Moxo y otros brujos de la Amazonía"></a>
+      </div>
+      <div class="contenedor muro__pie">
+        <a class="solapa-todos muro__boton" href="catalogo.html">
+          <span>Ver catálogo completo</span>
+          <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9h22M15 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+        </a>
       </div>
     </section>
 
-    <!-- LA CHARLA DE CÓRDOBA -->
-    <section class="contenedor nos-bloque" aria-labelledby="titulo-cordoba">
-      <div class="nos-bloque__texto">
-        <h2 id="titulo-cordoba" class="titulo-medio">La charla de Córdoba</h2>
-        <p class="a-completar">Texto a completar: dónde fue, de qué se habló, qué salió de ese encuentro.</p>
-      </div>
-      <img class="nos-grabado" src="img/grafica/grabado-serpiente.webp" width="800" height="800" alt="Grabado de una serpiente roja sobre un círculo negro con rayos">
-    </section>
-
-    <figure class="nos-banda nos-banda--doble">
-      <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared">
-      <img src="img/nosotros/charla-publico.webp" width="1000" height="666" alt="Público escuchando una charla en una sala con bibliotecas">
-    </figure>
-
-    <!-- COLUMNAS DE LA MATE -->
-    <section class="contenedor nos-bloque nos-bloque--invertido" aria-labelledby="titulo-mate">
+    <!-- PUBLICACIONES -->
+    <section class="contenedor nos-bloque publicaciones" aria-labelledby="titulo-publicaciones">
       <img class="nos-grabado" src="img/grafica/grabado-mate.webp" width="800" height="800" alt="Grabado de un mate rojo con bombilla y una guarda de rombos">
       <div class="nos-bloque__texto">
-        <h2 id="titulo-mate" class="titulo-medio">Columnas de la mate</h2>
-        <p class="a-completar">Texto a completar: de qué se tratan las columnas, dónde se escuchan y cada cuánto salen.</p>
+        <h2 id="titulo-publicaciones" class="titulo-medio">Publicaciones</h2>
+        <ul class="notas">
+          <li class="nota">
+            <p class="nota__medio">Revista Mate</p>
+            <h3 class="nota__titulo"><a href="https://revistamate.com.ar/que-fue-el-kykeon-de-los-misterios-eleusinos/" target="_blank" rel="noopener">¿Qué fue el kykeon de los misterios eleusinos?</a></h3>
+            <span class="nota__leer" aria-hidden="true">Leer nota</span>
+          </li>
+          <li class="nota">
+            <p class="nota__medio">Revista Mate</p>
+            <h3 class="nota__titulo"><a href="https://revistamate.com.ar/psicodelicos-farmaceutica-big-pharma/" target="_blank" rel="noopener">Psicodélicos, farmacéuticas y big pharma</a></h3>
+            <span class="nota__leer" aria-hidden="true">Leer nota</span>
+          </li>
+          <li class="nota">
+            <p class="nota__medio">Revista Mate</p>
+            <h3 class="nota__titulo"><a href="https://revistamate.com.ar/psicobarrado-drogas/" target="_blank" rel="noopener">Psicobarrado y drogas</a></h3>
+            <span class="nota__leer" aria-hidden="true">Leer nota</span>
+          </li>
+        </ul>
+        <a class="publicaciones__todas" href="https://revistamate.com.ar/author/enteogenicos/" target="_blank" rel="noopener">Ver todas las notas en Revista Mate</a>
       </div>
     </section>
 
-    <figure class="nos-banda">
-      <img src="img/nosotros/columna-mate.webp" width="596" height="556" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate">
+    <!-- EN LUGARES (sin título por ahora) -->
+    <figure class="nos-banda nos-banda--doble" aria-label="Libros Enteogénicos en charlas y encuentros">
+      <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" loading="lazy" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared">
+      <img src="img/nosotros/charla-publico.webp" width="1000" height="666" loading="lazy" alt="Público escuchando una charla en una sala con bibliotecas">
     </figure>
 
     <!-- CIERRE -->
     <section class="nos-cierre" aria-labelledby="titulo-cierre">
       <div class="contenedor">
-        <img class="nos-grabado nos-grabado--cierre" src="img/grafica/grabado-canoa-luna.webp" width="800" height="800" alt="Grabado de una canoa en el río bajo una luna roja">
+        <img class="nos-grabado nos-grabado--cierre" src="img/grafica/grabado-canoa-luna.webp" width="800" height="800" loading="lazy" alt="Grabado de una canoa en el río bajo una luna roja">
         <h2 id="titulo-cierre" class="titulo-grabado nos-cierre__titulo">¿Te gusta lo que hacemos?</h2>
         <div class="nos-cierre__acciones">
           <a class="boton boton--cta" href="catalogo.html">Ver catálogo</a>
@@ -125,24 +176,6 @@
     </section>
   </main>
 
-  <!-- prueba: ?fotos=recortadas muestra las fotos recortadas a mano en lugar de a sangre -->
-  <script>
-    (() => {
-      if (new URLSearchParams(location.search).get('fotos') !== 'recortadas') return;
-      document.body.classList.add('fotos-recortadas');
-      // borde irregular distinto para cada foto, como cortado con tijera
-      const borde = (semilla) => {
-        let x = semilla; const azar = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
-        const p = [], n = 18, j = () => (azar() * 2.2).toFixed(2);
-        for (let i = 0; i <= n; i++) p.push(`${(i / n * 100).toFixed(1)}% ${j()}%`);
-        for (let i = 0; i <= n; i++) p.push(`${(100 - j()).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
-        for (let i = n; i >= 0; i--) p.push(`${(i / n * 100).toFixed(1)}% ${(100 - j()).toFixed(2)}%`);
-        for (let i = n; i >= 0; i--) p.push(`${j()}% ${(i / n * 100).toFixed(1)}%`);
-        return `polygon(${p.join(',')})`;
-      };
-      document.querySelectorAll('.nos-banda img').forEach((img, i) => { img.style.clipPath = borde(7 + i * 13); });
-    })();
-  </script>
 
   <div class="cinta-marco">
   <div class="oficio oficio--fina" aria-hidden="true">

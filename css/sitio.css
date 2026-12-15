@@ -773,3 +773,36 @@ main, .cinta-marco { overflow-x: clip; }
   .nos-bloque { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; padding-block: 96px; }
   .nos-inicios { grid-template-columns: auto minmax(0, 1fr); }
 }
+
+/* nosotros: muro de tapas a sangre */
+.muro { padding-top: 72px; }
+.muro__titulo { font-size: clamp(56px, 12vw, 120px); margin-bottom: 28px; }
+.muro__tapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--tinta); }
+.muro__tapa { display: block; position: relative; overflow: hidden; }
+.muro__tapa img { display: block; width: 100%; height: auto; aspect-ratio: 520 / 728; object-fit: cover; transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), filter .25s ease; }
+.muro__tapa:hover img, .muro__tapa:focus-visible img { transform: scale(1.06) rotate(-1.5deg); }
+.muro__tapa:nth-child(n+13) { display: none; }
+@media (min-width: 700px) { .muro__tapas { grid-template-columns: repeat(6, minmax(0, 1fr)); } .muro__tapa:nth-child(n+13) { display: block; } .muro__tapa:nth-child(n+19) { display: none; } }
+@media (min-width: 1100px) { .muro__tapas { grid-template-columns: repeat(8, minmax(0, 1fr)); } .muro__tapa:nth-child(n+19) { display: block; } }
+.muro__pie { display: flex; justify-content: center; padding-top: 32px; }
+.muro__boton { width: min(100%, 440px); border-bottom: 3px solid var(--tinta); }
+
+/* nosotros: publicaciones (notas en Revista Mate) */
+.notas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.nota {
+  position: relative; padding: 16px 18px 18px;
+  background-color: var(--papel-ficha);
+  background-image: linear-gradient(var(--rojo), var(--rojo)), repeating-linear-gradient(transparent 0 25px, rgba(22,16,10,.14) 25px 26px);
+  background-size: 100% 4px, 100% 100%; background-repeat: no-repeat, repeat;
+  border: 3px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.nota:hover, .nota:focus-within { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--rojo); }
+.nota__medio { margin: 0 0 6px !important; font-family: var(--f-ui); font-weight: 700; font-size: 13px !important; }
+.nota__titulo { margin: 0; font-family: var(--f-titulo); font-stretch: 62%; font-weight: 900; font-size: clamp(24px, 2.8vw, 30px); line-height: 1; text-transform: uppercase; }
+.nota__titulo a { text-decoration: none; color: inherit; }
+.nota__titulo a::after { content: ""; position: absolute; inset: 0; }
+.nota__leer { display: inline-block; margin-top: 10px; font-family: var(--f-maquina); font-size: 15px; text-decoration: underline; }
+.publicaciones__todas { display: inline-block; margin-top: 22px; font-family: var(--f-ui); font-weight: 700; }
+.publicaciones { align-items: start; }
+@media (min-width: 900px) { .publicaciones .nos-grabado { position: sticky; top: 32px; } }
