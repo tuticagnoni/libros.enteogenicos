@@ -20,9 +20,16 @@ async function desdeApi() {
   const usuarios = await (await fetch(`${BASE}/wp-json/wp/v2/users?slug=${AUTOR}`)).json();
   const id = Array.isArray(usuarios) && usuarios[0]?.id;
   if (!id) return [];
-  const r = await fetch(`${BASE}/wp-json/wp/v2/posts?author=${id}&per_page=20&_embed=wp:featuredmedia,wp:term`);
-  if (!r.ok) return [];
-  const posts = await r.json();
+  // Trae todas las páginas de notas (de a 100), no solo las primeras.
+  const posts = [];
+  for (let pagina = 1; pagina <= 10; pagina++) {
+    const r = await fetch(`${BASE}/wp-json/wp/v2/posts?author=${id}&per_page=100&page=${pagina}&_embed=wp:featuredmedia,wp:term`);
+    if (!r.ok) break;
+    const lote = await r.json();
+    if (!Array.isArray(lote) || !lote.length) break;
+    posts.push(...lote);
+    if (pagina >= Number(r.headers.get('x-wp-totalpages') || 1)) break;
+  }
   return posts.map((p) => ({
     titulo: limpiar(p.title?.rendered),
     link: p.link,
@@ -55,11 +62,15 @@ async function desdeRss() {
 }
 
 export default async () => {
-  let notas = [];
-  try { notas = await desdeApi(); } catch (e) { notas = []; }
-  if (!notas.length) {
-    try { notas = await desdeRss(); } catch (e) { notas = []; }
-  }
+  // Junta la API y el RSS: alguna nota puede figurar en uno y no en el otro.
+  const [api, rss] = await Promise.all([desdeApi().catch(() => []), desdeRss().catch(() => [])]);
+  const clave = (u) => String(u || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+  const porLink = new Map();
+  [...rss, ...api].forEach((n) => {
+    const previa = porLink.get(clave(n.link));
+    porLink.set(clave(n.link), previa ? { ...previa, ...Object.fromEntries(Object.entries(n).filter(([, v]) => v)) } : n);
+  });
+  const notas = [...porLink.values()].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
   if (!notas.length) {
     return new Response(JSON.stringify({ error: 'No se pudieron leer las notas de Revista Mate' }), {
       status: 502, headers: { 'content-type': 'application/json; charset=utf-8' }

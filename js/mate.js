@@ -14,6 +14,12 @@
     return isNaN(d) ? '' : `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}`;
   };
 
+  // Fotos elegidas a mano: si la que trae la revista no gusta, se pone acá
+  // la parte final del link de la nota y la dirección de la foto que va.
+  const FOTOS_ELEGIDAS = {
+    // 'nombre-de-la-nota': 'https://revistamate.com.ar/wp-content/uploads/...'
+  };
+
   const actualizarFlechas = () => {
     const max = pista.scrollWidth - pista.clientWidth - 2;
     const hayMas = max > 0;
@@ -43,7 +49,11 @@
         const a = el.querySelector('a[href]'); const img = el.querySelector('img');
         if (a && img) fotos[clave(a.href)] = img.getAttribute('src');
       });
-      notas.forEach((n) => { if (fotos[clave(n.link)]) n.imagen = fotos[clave(n.link)]; });
+      notas.forEach((n) => {
+        const k = clave(n.link);
+        const elegida = FOTOS_ELEGIDAS[k.split('/').pop()];
+        if (elegida || fotos[k]) n.imagen = elegida || fotos[k];
+      });
       pista.innerHTML = notas.map((n) => `
         <article class="mate__nota entro">
           ${n.imagen ? `<img class="mate__foto" src="${escapar(n.imagen)}" width="1200" height="750" loading="lazy" alt="" onerror="this.remove()">` : ''}
