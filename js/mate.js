@@ -15,10 +15,11 @@
   };
 
   // Fotos elegidas a mano: si la que trae la revista no gusta, se pone acá
-  // la parte final del link de la nota y la dirección de la foto que va.
+  // una palabra del link o del título de la nota y la dirección de la foto que va.
   const FOTOS_ELEGIDAS = {
-    // 'nombre-de-la-nota': 'https://revistamate.com.ar/wp-content/uploads/...'
+    nicotina: 'https://revistamate.com.ar/wp-content/uploads/2026/03/unnamed.jpg-1.jpg'
   };
+  const fotoElegida = (link) => Object.entries(FOTOS_ELEGIDAS).find(([palabra]) => link.toLowerCase().includes(palabra))?.[1];
 
   const actualizarFlechas = () => {
     const max = pista.scrollWidth - pista.clientWidth - 2;
@@ -51,7 +52,7 @@
       });
       notas.forEach((n) => {
         const k = clave(n.link);
-        const elegida = FOTOS_ELEGIDAS[k.split('/').pop()];
+        const elegida = fotoElegida(`${k} ${n.titulo}`);
         if (elegida || fotos[k]) n.imagen = elegida || fotos[k];
       });
       pista.innerHTML = notas.map((n) => `

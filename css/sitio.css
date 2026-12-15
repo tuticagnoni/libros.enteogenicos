@@ -925,17 +925,36 @@ main, .cinta-marco { overflow-x: clip; }
   .mate__nota + .mate__nota { padding-left: 32px; }
 }
 
-/* nosotros: cinta de fotos a sangre que pasa despacio (como las tiras de palabras) */
-.fotos-cinta { overflow: hidden; background: var(--tinta); }
-.fotos-cinta__pista { display: flex; width: max-content; animation: fotos-pasan 90s linear infinite; }
+/* nosotros: cinta de fotos a sangre que pasa despacio y se puede arrastrar (js/fotos.js) */
+.fotos-cinta { overflow: hidden; background: var(--tinta); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fotos-cinta.arrastrando { cursor: grabbing; }
+.fotos-cinta__pista { display: flex; width: max-content; will-change: transform; }
 .fotos-cinta__grupo { display: flex; }
-.fotos-cinta img { display: block; height: clamp(240px, 46vh, 460px); width: auto; flex: none; }
-@keyframes fotos-pasan { to { transform: translateX(-50%); } }
+.fotos-cinta img { display: block; height: clamp(240px, 46vh, 460px); width: auto; flex: none; pointer-events: none; -webkit-user-drag: none; }
 /* entrada: cuando la cinta aparece, cada foto sube y se endereza, una atrás de otra */
 .mov .fotos-cinta:not(.entro) img { opacity: 0; transform: translateY(60px) rotate(-3deg); }
 .mov .fotos-cinta img { transition: opacity .5s ease, transform .8s cubic-bezier(.2, .9, .3, 1.15); transition-delay: calc(var(--i) * 90ms); }
-@media (prefers-reduced-motion: reduce) {
-  .fotos-cinta { overflow-x: auto; }
-  .fotos-cinta__pista { animation: none; }
-  .fotos-cinta__grupo[aria-hidden] { display: none; }
+
+/* bloques negros seguidos: sin rayitas claras entre uno y otro al hacer zoom */
+.mate, .fotos-cinta, .nos-cierre, .cinta-marco, .pie { box-shadow: 0 1px 0 var(--tinta), 0 -1px 0 var(--tinta); }
+
+/* Revista Mate en celular: más margen, el carrusel llega hasta el borde sin cortar los marcos,
+   y el grabado del mate más grande, arriba del título */
+@media (max-width: 899px) {
+  .mate .contenedor { --gutter: 24px; }
+  .mate__cabeza { grid-template-columns: 1fr; gap: 26px; justify-items: start; }
+  .mate__grabado { width: min(190px, 52vw); outline-offset: 5px; margin: 6px 0 0 6px; }
+  .mate__notas {
+    margin-inline: calc(-1 * max(24px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(24px, env(safe-area-inset-left, 0px));
+    scroll-padding-inline: max(24px, env(safe-area-inset-left, 0px));
+    grid-auto-columns: 84%;
+  }
+  .mate__foto { margin-top: 6px; width: calc(100% - 12px); margin-left: 6px; }
+  .mate__pie .boton { white-space: nowrap; padding-inline: 16px; }
 }
+
+/* pie en celulares angostos: nada lo ensancha más que la pantalla */
+@media (max-width: 899px) { .pie .contenedor { grid-template-columns: minmax(0, 1fr); } }
+.pie .contenedor > * { min-width: 0; }
+.pie__lema, .pie__lema-sub { overflow-wrap: anywhere; }
