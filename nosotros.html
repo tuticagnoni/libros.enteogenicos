@@ -34,6 +34,10 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"></feTurbulence>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
     </filter>
+    <filter id="aspero-img" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
   </svg>
 
   <header class="encabezado">
@@ -64,10 +68,12 @@
         <h1 class="titulo-grabado nos-hero__titulo">Nosotros</h1>
         <p class="nos-hero__bajada">Editorial independiente. Libros cosidos a mano en Rosario, desde 2017.</p>
       </div>
-      <figure class="nos-foto nos-foto--hero">
-        <img src="img/nosotros/libro-cosido.webp" width="480" height="600" alt="Un libro de la editorial cosido a mano, con el lomo de hilo a la vista">
-      </figure>
+      <img class="nos-grabado nos-grabado--hero" src="img/grafica/grabado-aguja-e-hilo.webp" width="800" height="800" alt="Grabado de un libro cosido con aguja e hilo rojo">
     </section>
+
+    <figure class="nos-banda">
+      <img src="img/nosotros/libro-cosido.webp" width="480" height="600" alt="Un libro de la editorial cosido a mano, con el lomo de hilo a la vista">
+    </figure>
 
     <!-- LOS INICIOS -->
     <section class="contenedor nos-bloque nos-inicios" aria-labelledby="titulo-inicios">
@@ -80,29 +86,36 @@
     </section>
 
     <!-- LA CHARLA DE CÓRDOBA -->
-    <section class="contenedor nos-bloque nos-bloque--fotos" aria-labelledby="titulo-cordoba">
+    <section class="contenedor nos-bloque" aria-labelledby="titulo-cordoba">
       <div class="nos-bloque__texto">
         <h2 id="titulo-cordoba" class="titulo-medio">La charla de Córdoba</h2>
         <p class="a-completar">Texto a completar: dónde fue, de qué se habló, qué salió de ese encuentro.</p>
       </div>
-      <div class="nos-collage">
-        <figure class="nos-foto nos-foto--a"><img src="img/nosotros/charla-hongos.webp" width="1000" height="999" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared"></figure>
-        <figure class="nos-foto nos-foto--b"><img src="img/nosotros/charla-publico.webp" width="1000" height="666" alt="Público escuchando una charla en una sala con bibliotecas"></figure>
-      </div>
+      <img class="nos-grabado" src="img/grafica/grabado-serpiente.webp" width="800" height="800" alt="Grabado de una serpiente roja sobre un círculo negro con rayos">
     </section>
+
+    <figure class="nos-banda nos-banda--doble">
+      <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared">
+      <img src="img/nosotros/charla-publico.webp" width="1000" height="666" alt="Público escuchando una charla en una sala con bibliotecas">
+    </figure>
 
     <!-- COLUMNAS DE LA MATE -->
     <section class="contenedor nos-bloque nos-bloque--invertido" aria-labelledby="titulo-mate">
-      <figure class="nos-foto nos-foto--c"><img src="img/nosotros/columna-mate.webp" width="596" height="556" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate"></figure>
+      <img class="nos-grabado" src="img/grafica/grabado-mate.webp" width="800" height="800" alt="Grabado de un mate rojo con bombilla y una guarda de rombos">
       <div class="nos-bloque__texto">
         <h2 id="titulo-mate" class="titulo-medio">Columnas de la mate</h2>
         <p class="a-completar">Texto a completar: de qué se tratan las columnas, dónde se escuchan y cada cuánto salen.</p>
       </div>
     </section>
 
+    <figure class="nos-banda">
+      <img src="img/nosotros/columna-mate.webp" width="596" height="556" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate">
+    </figure>
+
     <!-- CIERRE -->
     <section class="nos-cierre" aria-labelledby="titulo-cierre">
       <div class="contenedor">
+        <img class="nos-grabado nos-grabado--cierre" src="img/grafica/grabado-canoa-luna.webp" width="800" height="800" alt="Grabado de una canoa en el río bajo una luna roja">
         <h2 id="titulo-cierre" class="titulo-grabado nos-cierre__titulo">¿Te gusta lo que hacemos?</h2>
         <div class="nos-cierre__acciones">
           <a class="boton boton--cta" href="catalogo.html">Ver catálogo</a>
@@ -111,6 +124,25 @@
       </div>
     </section>
   </main>
+
+  <!-- prueba: ?fotos=recortadas muestra las fotos recortadas a mano en lugar de a sangre -->
+  <script>
+    (() => {
+      if (new URLSearchParams(location.search).get('fotos') !== 'recortadas') return;
+      document.body.classList.add('fotos-recortadas');
+      // borde irregular distinto para cada foto, como cortado con tijera
+      const borde = (semilla) => {
+        let x = semilla; const azar = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+        const p = [], n = 18, j = () => (azar() * 2.2).toFixed(2);
+        for (let i = 0; i <= n; i++) p.push(`${(i / n * 100).toFixed(1)}% ${j()}%`);
+        for (let i = 0; i <= n; i++) p.push(`${(100 - j()).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
+        for (let i = n; i >= 0; i--) p.push(`${(i / n * 100).toFixed(1)}% ${(100 - j()).toFixed(2)}%`);
+        for (let i = n; i >= 0; i--) p.push(`${j()}% ${(i / n * 100).toFixed(1)}%`);
+        return `polygon(${p.join(',')})`;
+      };
+      document.querySelectorAll('.nos-banda img').forEach((img, i) => { img.style.clipPath = borde(7 + i * 13); });
+    })();
+  </script>
 
   <div class="cinta-marco">
   <div class="oficio oficio--fina" aria-hidden="true">
