@@ -219,7 +219,14 @@ function pintarMazo() {
           ? `<div class="ficha" id="ficha-${escapar(b.id)}">${fichaHTML(b, false)}</div>`
           : '<div class="labio"></div>'}
       </li>`;
-  }).join('');
+  }).join('') + (PAGINA === 'inicio' && lista.length ? `
+      <li class="mazo__item mazo__item--todos">
+        <a class="solapa-todos" href="catalogo.html">
+          <span>Ver catálogo completo</span>
+          <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 9h22M15 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>
+        </a>
+        <div class="labio labio--todos"></div>
+      </li>` : '');
 
   const elegido = lista.find((b) => b.id === estado.abierto);
   $('#panel').innerHTML = escritorio && elegido ? `<div class="ficha">${fichaHTML(elegido, true)}</div>` : '';

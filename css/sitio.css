@@ -699,3 +699,23 @@ main, .cinta-marco { overflow-x: clip; }
   .panel .ficha__girar { position: absolute; right: 30px; bottom: 30px; width: auto; height: auto; min-height: 52px; padding: 0 18px; font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .ficha__girar-signo { animation: none; transition: none; } }
+
+/* última solapa del inicio: lleva al catálogo completo (verde, como las acciones principales) */
+.mazo__item--todos { margin-top: 14px !important; }
+.solapa-todos {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 50px; padding: 0 16px; box-sizing: border-box;
+  background: var(--verde); color: var(--kraft); text-decoration: none;
+  border: 3px solid var(--tinta); border-bottom: 0;
+  font-family: var(--f-titulo); font-stretch: 60%; font-weight: 900; font-size: 21px; text-transform: uppercase;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.solapa-todos svg { flex: none; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+.solapa-todos:hover, .solapa-todos:focus-visible { background: var(--tinta); color: var(--kraft); }
+.solapa-todos:hover svg, .solapa-todos:focus-visible svg { transform: translateX(6px); }
+.labio--todos { background: var(--verde); }
+.solapa-todos:hover + .labio--todos { background: var(--rojo); }
+@media (min-width: 900px) {
+  .solapa-todos { min-height: clamp(44px, 6vh, 52px); font-size: clamp(20px, 2.8vh, 24px); padding: 0 18px; }
+  .solapa-todos:hover { transform: translateX(6px); }
+}
