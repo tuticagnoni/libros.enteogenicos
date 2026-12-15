@@ -1,253 +1,127 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-26N3EMYWHJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-26N3EMYWHJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-26N3EMYWHJ');
+  </script>
 
-  gtag('config', 'G-26N3EMYWHJ');
-</script>
+  <title>Libro — Libros Enteogénicos</title>
+  <meta name="description" content="Libro de Libros Enteogénicos: cosido a mano en Rosario, páginas A5, tapa de cartón laminado.">
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-    <title>Libros Enteogénicos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <noscript>
-        <style>[data-reveal] { opacity: 1 !important; }</style>
-    </noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Montagu+Slab:opsz,wght@16..144,400..700&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/sitio.css?v=20261215c">
+  <link rel="stylesheet" href="css/movimiento.css?v=20261215c">
+  <!-- animaciones: solo si la persona no pidió reducir movimiento -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mov');</script>
 </head>
 
-<body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-nav">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <img src="img/logo.png" alt="Libros Enteogénicos">
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
-                <span class="nav-burger"><span></span><span></span><span></span></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="home.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#donaciones">Donaciones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="index.html#newsletter">Suscribite</a></li>
-                </ul>
-                <div class="social-icons ms-lg-3">
-                    <a href="https://www.instagram.com/libros.enteogenicos/" target="_blank" aria-label="Instagram"><i
-                            class="fab fa-instagram"></i></a>
-                    <a href="mailto:libros.enteogenicos@gmail.com" aria-label="Email"><i
-                            class="fas fa-envelope"></i></a>
-                </div>
+<body data-pagina="libro" class="pagina-libro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="aspero" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="encabezado__logo" href="index.html" aria-label="Libros Enteogénicos, inicio">
+        <img src="img/grafica/logo-negro.webp" alt="Logo de Libros Enteogénicos" width="76" height="58">
+      </a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="3"/></svg>
+      </button>
+      <nav class="nav" id="nav-principal" aria-label="Principal">
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="index.html#biblioteca">Biblioteca</a></li>
+          <li><a href="home.html">Nosotros</a></li>
+          <li><a href="index.html#biblioteca">Donaciones</a></li>
+          <li><a href="#suscribite">Suscribite</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="libro">
+    <div class="contenedor libro__cargando"><p>Buscando el libro…</p></div>
+  </main>
+
+  <div class="cinta-marco">
+  <div class="oficio oficio--fina" aria-hidden="true">
+    <div class="oficio__cinta">
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+      <span>Cosido a mano ✶ Con consciencia ✶ Edición artesanal ✶ Desde la orilla del Paraná ✶ Saberes que circulan ✶</span>
+    </div>
+  </div>
+  </div>
+
+  <footer class="pie" id="suscribite">
+    <div class="contenedor">
+      <div class="pie__novedades">
+          <form class="suscribir" id="form-suscribir">
+            <label for="mail-suscribir">Enterate de los nuevos títulos de la editorial y recibí contenido exclusivo.</label>
+            <div class="suscribir__fila">
+              <input id="mail-suscribir" type="email" name="email" placeholder="tu@mail.com" required autocomplete="email">
+              <button type="submit">Suscribirme</button>
             </div>
+            <p class="suscribir__estado" id="suscribir-estado" aria-live="polite"></p>
+          </form>
+      </div>
+      <p class="pie__lema">Hecho a mano<span class="pie__lema-sub">desde la orilla del Paraná</span></p>
+      <div class="pie__info">
+        <div class="pie__datos">
+          <p class="pie__desde">Editorial artesanal desde 2017</p>
+          <p>Libros cosidos a mano en Rosario, Santa Fe</p>
+          <p>Pedidos: <a href="mailto:libros.enteogenicos@gmail.com">libros.enteogenicos@gmail.com</a></p>
         </div>
-    </nav>
-
-    <!-- Ficha del libro -->
-    <section id="libro-detalle">
-        <div class="container">
-            <a href="index.html" class="volver-link" data-reveal>&laquo; Volver al catálogo</a>
-
-            <div class="row align-items-start g-5 mt-1" id="libroContenido">
-                <p class="text-center">Cargando…</p>
-            </div>
+        <div class="pie__enlaces pie__redes">
+          <a href="https://www.instagram.com/libros.enteogenicos/" target="_blank" rel="noopener" aria-label="Instagram de Libros Enteogénicos" title="Instagram"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100064347323212" target="_blank" rel="noopener" aria-label="Facebook de Libros Enteogénicos" title="Facebook"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21.5v-8.1h2.7l.4-3.2h-3.1V8.2c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.8v3.2h2.7v8.1z" fill="currentColor"/></svg></a>
         </div>
-    </section>
+        <p class="pie__firma">© 2026 Libros Enteogénicos. Sitio por <a href="https://tucanestudio.com" target="_blank" rel="noopener">tucan · estudio web</a>.</p>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Nuestros libros -->
-    <section id="hero" class="d-flex align-items-center">
-        <div class="container">
-            <div class="hero-content text-center section-title">
-                <h2 class="mb-4" data-reveal>Nuestros libros</h2>
-                <p class="mb-5" data-reveal style="--rd:110ms">Todos los libros son cosidos a mano, guillotinados, impresos y
-                    encuadernados en casa. <br>Tapas de cartón laminado. Tamaño de páginas A5.</p>
+  <dialog class="pedido" id="pedido" aria-labelledby="titulo-pedido">
+    <div class="pedido__cuerpo">
+      <button class="pedido__cerrar" type="button" id="pedido-cerrar" aria-label="Cerrar">✕</button>
+      <h2 id="titulo-pedido" class="titulo-medio">Tu próximo libro</h2>
+      <p class="pedido__libro" id="pedido-libro-texto"></p>
+      <form name="pedido" method="POST" data-netlify="true" netlify-honeypot="campo-trampa" id="form-pedido">
+        <input type="hidden" name="form-name" value="pedido">
+        <p class="visualmente-oculto"><label>No completar: <input name="campo-trampa" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="libro" id="pedido-libro">
+        <label class="campo">Nombre<input type="text" name="nombre" required autocomplete="name"></label>
+        <label class="campo">Mail<input type="email" name="email" required autocomplete="email"></label>
+        <label class="campo">Ciudad (para coordinar la entrega)<input type="text" name="ciudad" autocomplete="address-level2"></label>
+        <label class="campo">Mensaje (opcional)<textarea name="mensaje"></textarea></label>
+        <button class="boton boton--tinta pedido__enviar" type="submit">Enviar pedido</button>
+        <p class="pedido__estado" id="pedido-estado" aria-live="polite"></p>
+      </form>
+      <div class="pedido__whatsapp" id="pedido-whatsapp" hidden>
+        <p>¿Preferís escribirnos directo?</p>
+        <a class="boton boton--cta" id="pedido-whatsapp-link" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
 
-                <div class="row justify-content-center">
-                    <div class="col-md-4 mb-3">
-                        <img src="img/libro-manjar.png" class="img-fluid rounded animate-fade-in" alt="Ilustración 1">
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <img src="img/libro-lomo-teo.png" class="img-fluid rounded animate-fade-in" alt="Ilustración 2">
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <img src="img/libro-puertas.png" class="img-fluid rounded animate-fade-in" alt="Ilustración 3">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Información de Pedidos -->
-    <section id="pedidos" class="bg-dark py-4 text-center">
-        <div class="container">
-            <h4 class="text-light mb-0">
-                Pedidos y consultas »
-                <a href="mailto:libros.enteogenicos@gmail.com"
-                    class="text-main"><b>libros.enteogenicos@gmail.com</b></a>
-            </h4>
-        </div>
-        <br>
-        <div class="container">
-            <p>Todos los libros son cosidos a mano, guillotinados, impresos y encuadernados en casa. <br>Tapas
-                de cartón laminado. Tamaño de páginas A5.
-            </p>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section id="newsletter">
-        <div class="container text-center">
-            <h2>Newsletter Enteogénico</h2>
-            <p>Enterate de los <b>nuevos títulos</b> de la editorial y obtene <b>contenido exclusivo</b>!</p>
-
-            <div class="row justify-content-center">
-                <div class="col-md-6">
-                    <form id="newsletterForm" class="d-flex">
-                        <input type="email" class="form-control me-2" placeholder="Tu correo electrónico" required>
-                        <button type="submit" class="btn btn-light">Suscribirme</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-5 text-center">
-        <div class="container">
-            <img src="img/logo.png" alt="Logo Editorial" height="80" class="mb-4">
-            <div class="social-links mb-4">
-                <a href="https://www.instagram.com/libros.enteogenicos/" target="_blank" class="text-light me-3"><i
-                        class="fab fa-instagram fa-2x"></i></a>
-                <a href="mailto:libros.enteogenicos@gmail.com" class="text-light"><i
-                        class="fas fa-envelope fa-2x"></i></a>
-            </div>
-            <p>&copy; 2026 • Libros Enteogénicos</p>
-            <p>Powered by <a class="text-main" href="">Tuti</a></p>
-        </div>
-    </footer>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Animaciones de entrada -->
-    <script src="reveal.js"></script>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <!-- suscribite al newsletter-->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-          const forms = document.querySelectorAll("#newsletterForm");
-
-          forms.forEach(function (form) {
-            form.addEventListener("submit", function (e) {
-              e.preventDefault();
-              const email = form.querySelector("input[type='email']").value;
-
-              fetch("https://script.google.com/macros/s/AKfycbxXXc_uMO2lKoZG93ja1IIPIyM--kcKpmEC-OAUl3-s8Ueunl3KyLfKdyiGE3vaZu3T9g/exec", {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                  "Content-Type": "application/x-www-form-urlencoded"
-                },
-                body: `email=${encodeURIComponent(email)}`
-              }).then(() => {
-                alert("¡Gracias por suscribirte!");
-                form.reset();
-              });
-            });
-          });
-        });
-    </script>
-
-    <script>
-        // Busca el libro por ?id= en libros.json y arma la ficha
-        async function loadBook() {
-            const contenedor = document.getElementById('libroContenido');
-            const id = new URLSearchParams(window.location.search).get('id');
-
-            try {
-                const response = await fetch('libros.json');
-                const books = await response.json();
-                const book = books.find(b => b.id === id);
-
-                if (!book) {
-                    contenedor.innerHTML = `
-                        <div class="col-12 text-center">
-                            <h2>No encontramos ese libro</h2>
-                            <p>Puede que haya cambiado de nombre o todavía no esté publicado.</p>
-                            <a href="index.html" class="btn mt-3">Ir al catálogo</a>
-                        </div>
-                    `;
-                    return;
-                }
-
-                renderBook(book, contenedor);
-            } catch (error) {
-                console.error('Error loading book:', error);
-                contenedor.innerHTML = `
-                    <div class="col-12 text-center">
-                        <p>Hubo un problema cargando el libro. Probá recargar la página.</p>
-                    </div>
-                `;
-            }
-        }
-
-        function renderBook(book, contenedor) {
-            const tituloLimpio = book.titulo.replace('֍', '').trim();
-            document.title = `${tituloLimpio} • Libros Enteogénicos`;
-
-            const categoria = book.categoria
-                ? `<div class="libro-categoria-wrap" data-reveal style="--rd:110ms"><span class="book-category-tag libro-categoria">${book.categoria}</span></div>`
-                : '';
-            const datos = [
-                book.añoPublicacion ? book.añoPublicacion : null,
-                book.paginas ? `${book.paginas} páginas` : null
-            ].filter(Boolean).join(' • ');
-            const descripcion = book.resumenCompleto || book.resumenCorto || '';
-            const tags = (book.tags || [])
-                .map((tag, i) => `<span class="libro-tag" data-reveal style="--rd:${520 + i * 60}ms">#${tag}</span>`)
-                .join('');
-
-            contenedor.innerHTML = `
-                <div class="col-lg-6 libro-portada" data-reveal style="--rd:0ms">
-                    <img src="${book.imagen || 'img/logo.png'}" alt="${tituloLimpio}">
-                </div>
-                <div class="col-lg-6 libro-info">
-                    ${categoria}
-                    <h1 class="libro-titulo" data-reveal style="--rd:190ms">${book.titulo}</h1>
-                    <p class="libro-autor" data-reveal style="--rd:280ms">${book.autor}</p>
-                    <p class="libro-meta" data-reveal style="--rd:350ms">${datos}</p>
-                    <div class="libro-descripcion" data-reveal style="--rd:430ms">${descripcion}</div>
-                    <div class="libro-tags">${tags}</div>
-                    <a href="https://www.instagram.com/libros.enteogenicos/" target="_blank" rel="noopener"
-                       class="btn mt-4" data-reveal style="--rd:640ms">Pedir este libro</a>
-                </div>
-            `;
-
-            if (window.revealInit) {
-                window.revealInit(contenedor);
-            } else {
-                contenedor.querySelectorAll('[data-reveal]')
-                    .forEach(el => el.classList.add('is-revealed'));
-            }
-        }
-
-        loadBook();
-    </script>
+  <script src="js/fichero.js?v=20261215c"></script>
+  <script src="js/libro.js?v=20261215c"></script>
+  <script src="js/movimiento.js?v=20261215c"></script>
 </body>
-
 </html>

@@ -159,7 +159,7 @@ function tapaHTML(b) {
 }
 
 function fichaHTML(b, conTitulo) {
-  const titulo = conTitulo ? `<h3 class="titulo-medio ficha__titulo">${escapar(b.titulo)}</h3>` : '';
+  const titulo = conTitulo ? `<h3 class="titulo-medio ficha__titulo"><a href="libro.html?id=${encodeURIComponent(b.id)}">${escapar(b.titulo)}</a></h3>` : '';
   // girar la ficha: "+ Reseña" en el frente, "× Volver" en el reverso (el + gira hasta quedar ×)
   const acciones = (reverso) => `
     <div class="ficha__acciones">
@@ -173,13 +173,13 @@ function fichaHTML(b, conTitulo) {
     return `
       ${conTitulo ? `<p class="etiqueta-ui" style="margin:0">Reseña</p>${titulo}` : ''}
       <div class="ficha__resena" style="margin-top:${conTitulo ? '16px' : '0'}">${resenaSegura(b.resumenCompleto)}</div>
-      <a class="ficha__mas" href="libro.html?id=${encodeURIComponent(b.id)}">Ver la página completa del libro</a>
+      <a class="ficha__mas" href="libro.html?id=${encodeURIComponent(b.id)}">Ver la página del libro <span aria-hidden="true">→</span></a>
       ${acciones(true)}`;
   }
 
   return `
     <div class="ficha__frente">
-      <div class="ficha__tapa">${tapaHTML(b)}</div>
+      <a class="ficha__tapa" href="libro.html?id=${encodeURIComponent(b.id)}" aria-label="Ver la página de ${escapar(b.titulo)}">${tapaHTML(b)}</a>
       <div style="min-width:0">
         ${conTitulo ? `${b.categoria || b.nuevo ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${b.categoria ? `<span class="ficha__tema">${escapar(b.categoria)}</span>` : ''}${b.nuevo ? '<span class="sello-nuevo" style="margin:0">Nuevo</span>' : ''}</div>` : ''}${titulo}` : ''}
         <dl class="ficha__datos">
@@ -189,6 +189,7 @@ function fichaHTML(b, conTitulo) {
           ${b.precio ? `<dt>PRECIO</dt><dd>${precioTexto(b.precio)}</dd>` : ''}
         </dl>
         ${conTitulo || !b.categoria ? '' : `<span class="ficha__tema">${escapar(b.categoria)}</span>`}
+        <a class="ficha__mas ficha__ver" href="libro.html?id=${encodeURIComponent(b.id)}">Ver el libro <span aria-hidden="true">→</span></a>
       </div>
     </div>
     ${acciones(false)}`;

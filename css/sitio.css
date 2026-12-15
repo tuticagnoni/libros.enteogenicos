@@ -958,3 +958,109 @@ main, .cinta-marco { overflow-x: clip; }
 @media (max-width: 899px) { .pie .contenedor { grid-template-columns: minmax(0, 1fr); } }
 .pie .contenedor > * { min-width: 0; }
 .pie__lema, .pie__lema-sub { overflow-wrap: anywhere; }
+
+/* ==========================================================
+   Página de cada libro (libro.html?id=…): la ficha de biblioteca en grande
+   ========================================================== */
+.libro__cargando, .libro__nada { padding-block: 96px; min-height: 50vh; }
+.libro__nada { display: grid; gap: 20px; justify-items: start; }
+.libro__nada .libro__titulo { font-size: clamp(48px, 9vw, 96px); }
+
+.libro__volver {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+  font-family: var(--f-titulo); font-stretch: 68%; font-weight: 850; font-size: 20px;
+  text-transform: uppercase; text-decoration: none;
+}
+.libro__volver svg { transition: transform .15s ease; }
+.libro__volver:hover svg { transform: translateX(-4px); }
+
+.libro__cabeza { display: grid; gap: 36px; padding-block: 28px 72px; }
+.libro__tapa {
+  margin: 0 0 0 4px; justify-self: start; width: min(64%, 300px);
+  padding: 12px; background: var(--papel-ficha); border: 3px solid var(--tinta);
+  box-shadow: 12px 12px 0 var(--rojo); transform: rotate(-1.5deg);
+}
+.libro__tapa img, .libro__tapa .ficha__sin-tapa { width: 100%; aspect-ratio: 148 / 210; object-fit: cover; }
+.libro__datos { min-width: 0; }
+.libro__marcas { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.libro__marcas .ficha__tema { margin: 0; font-size: 14px; padding: 3px 10px; }
+.libro__marcas .sello-nuevo { margin: 0; font-size: 14px; }
+.libro__titulo { font-size: clamp(40px, 11vw, 112px); overflow-wrap: break-word; text-wrap: balance; }
+.libro__autor { margin: 18px 0 0; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; }
+
+/* datos en papel rayado de ficha, a máquina */
+.libro__ficha {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px; margin: 30px 0 0;
+  padding: 14px 18px 12px; border: 3px solid var(--tinta); border-top-width: 6px;
+  background-color: var(--papel-ficha);
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(22,16,10,.14) 33px 34px);
+  background-position: 0 14px;
+  font-family: var(--f-maquina); font-size: 17px; line-height: 34px;
+}
+.libro__ficha dt { font-weight: 700; text-transform: uppercase; }
+.libro__ficha dd { margin: 0; overflow-wrap: anywhere; }
+.libro__precio { font-weight: 700; font-size: 20px; color: var(--rojo); }
+.libro__acciones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.libro__acciones .boton { flex: 1 1 200px; }
+
+/* reseña: en negro, para leer tranquilo */
+.libro__resena { background: var(--tinta); color: var(--kraft); padding-block: 72px 80px; box-shadow: 0 1px 0 var(--tinta), 0 -1px 0 var(--tinta); }
+.libro__resena-caja { display: grid; gap: 28px; }
+.libro__subtitulo { font-size: clamp(44px, 7vw, 76px); }
+.libro__resena .libro__subtitulo { color: var(--kraft); text-shadow: 4px 3px 0 var(--rojo); }
+.libro__texto { max-width: 64ch; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.7; }
+.libro__texto p { margin: 0 0 1.1em; }
+.libro__texto b, .libro__texto strong { color: var(--rojo-claro); font-weight: 700; }
+.libro__tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.libro__tags li {
+  border: 2px solid var(--kraft); padding: 3px 12px; font-family: var(--f-ui); font-size: 14px; font-weight: 700;
+}
+
+/* seguí leyendo: estante con cuatro tapas */
+.libro__otros { padding-block: 72px 88px; }
+.libro__otros .libro__subtitulo { margin-bottom: 32px; }
+.libro__estante { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin: 0; padding: 0; list-style: none; }
+.libro__estante a { display: grid; gap: 6px; text-decoration: none; }
+.libro__estante img, .libro__estante .ficha__sin-tapa {
+  width: 100%; aspect-ratio: 148 / 210; object-fit: cover; border: 3px solid var(--tinta);
+  box-shadow: 6px 6px 0 var(--tinta); margin-bottom: 8px;
+  transition: transform .18s cubic-bezier(.3, 1.4, .5, 1), box-shadow .18s ease;
+}
+.libro__estante a:hover img, .libro__estante a:focus-visible img { transform: translate(-3px, -5px) rotate(-1.5deg); box-shadow: 9px 11px 0 var(--rojo); }
+.libro__estante-titulo { font-family: var(--f-titulo); font-stretch: 62%; font-weight: 900; font-size: 22px; line-height: .98; text-transform: uppercase; }
+.libro__estante-autor { font-size: 15px; line-height: 1.35; }
+.libro__pasar { display: grid; gap: 14px; margin-top: 56px; padding-top: 28px; border-top: 3px solid var(--tinta); }
+.libro__pasar a { display: grid; gap: 2px; text-decoration: none; font-family: var(--f-titulo); font-stretch: 62%; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; }
+.libro__pasar span { font-family: var(--f-ui); font-stretch: normal; font-weight: 700; font-size: 13px; text-transform: none; }
+.libro__pasar a[rel="prev"] span::before { content: "← "; }
+.libro__pasar a[rel="next"] { text-align: right; }
+.libro__pasar a[rel="next"] span::after { content: " →"; }
+.pagina-libro .cinta-marco { margin-top: 0; }
+
+@media (min-width: 600px) {
+  .libro__estante { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .libro__pasar { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (min-width: 900px) {
+  .libro__cabeza { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 96px); align-items: start; padding-block: 36px 96px; }
+  .libro__tapa { width: 100%; max-width: 460px; justify-self: center; margin: 0; position: sticky; top: 32px; }
+  .libro__acciones .boton { flex: 0 1 auto; }
+  .libro__resena-caja { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
+  .libro__resena .libro__subtitulo { grid-row: span 2; position: sticky; top: 32px; }
+}
+
+/* entrada: la tapa cae como un sello y los datos suben */
+.mov .libro__tapa { transition: transform .7s cubic-bezier(.2, .9, .3, 1.2), opacity .4s ease; }
+.mov #libro:not(.libro--listo) .libro__tapa { opacity: 0; transform: translateY(-40px) rotate(-8deg) scale(1.05); }
+.mov .libro__datos > * { transition: transform .6s cubic-bezier(.2, .9, .3, 1.1), opacity .45s ease; }
+.mov #libro:not(.libro--listo) .libro__datos > * { opacity: 0; transform: translateY(24px); }
+.mov .libro__datos > :nth-child(2) { transition-delay: .08s; }
+.mov .libro__datos > :nth-child(3) { transition-delay: .14s; }
+.mov .libro__datos > :nth-child(4) { transition-delay: .2s; }
+.mov .libro__datos > :nth-child(5) { transition-delay: .26s; }
+/* fichas del catálogo: tapa, título y "Ver el libro" llevan a la página del libro */
+a.ficha__tapa { display: block; transition: transform .15s ease, box-shadow .15s ease; }
+a.ficha__tapa:hover, a.ficha__tapa:focus-visible { transform: translate(-2px, -3px) rotate(-1deg); box-shadow: 6px 7px 0 var(--rojo); }
+.ficha__titulo a { color: inherit; text-decoration: none; }
+.ficha__titulo a:hover { color: var(--rojo); }
+.ficha__ver { display: block; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
