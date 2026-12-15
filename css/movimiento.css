@@ -245,3 +245,7 @@
 .manifiesto--leido .manifiesto__seguir { opacity: 0; }
 /* la frase arranca más legible, para que se entienda que se va completando */
 .palabra { opacity: .3; }
+
+/* la flecha va justo debajo de la frase */
+.manifiesto__frase { position: relative; }
+.manifiesto__seguir { top: calc(100% + clamp(16px, 3vh, 28px)); bottom: auto; }
