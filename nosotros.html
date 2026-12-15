@@ -145,10 +145,9 @@
           <img class="mate__grabado" src="img/grafica/grabado-mate.webp" width="800" height="800" loading="lazy" alt="Grabado de un mate rojo con bombilla y una guarda de rombos">
           <div>
             <h2 id="titulo-mate" class="titulo-grabado mate__nombre">En Revista Mate</h2>
-            <p class="mate__intro">Federico Rosetti escribe sobre drogas, enteógenos y salud en Revista Mate. Las últimas notas:</p>
           </div>
         </header>
-        <div class="mate__notas">
+        <div class="mate__notas" tabindex="0" aria-label="Notas en Revista Mate">
           <article class="mate__nota">
             <img class="mate__foto" src="https://revistamate.com.ar/wp-content/uploads/2026/11/psicobarra-ultima.webp" width="1200" height="750" loading="lazy" alt="Imagen de la entrevista a Psicobarrado" onerror="this.remove()">
             <p class="mate__meta">12 dic 2026 · Entrevistas</p>
@@ -172,18 +171,36 @@
           </article>
         </div>
         <div class="mate__pie">
+          <button type="button" class="mate__flecha mate__flecha--anterior" aria-label="Notas anteriores" hidden><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M23 9H2M9 1L1 9l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
           <a class="boton boton--claro" href="https://revistamate.com.ar/author/enteogenicos/" target="_blank" rel="noopener">Ver todas las notas</a>
+          <button type="button" class="mate__flecha mate__flecha--siguiente" aria-label="Notas siguientes" hidden><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M1 9h21M15 1l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- EN LUGARES (sin título por ahora) -->
-    <figure class="nos-banda nos-banda--cuatro" aria-label="Libros Enteogénicos en charlas, encuentros y columnas">
-      <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" loading="lazy" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared">
-      <img src="img/nosotros/charla-publico.webp" width="1000" height="666" loading="lazy" alt="Público escuchando una charla en una sala con bibliotecas">
-      <img src="img/nosotros/libro-manjar.webp" width="800" height="1000" loading="lazy" alt="El Manjar de los Dioses, de Terence McKenna, en la edición cosida a mano de la editorial">
-      <img src="img/nosotros/columna-mate.webp" width="596" height="556" loading="lazy" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate">
-    </figure>
+    <div class="fotos-cinta" role="region" aria-label="Fotos de la editorial: libros, charlas y columnas">
+      <div class="fotos-cinta__pista">
+        <div class="fotos-cinta__grupo">
+          <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" loading="lazy" alt="Una persona señala un esquema del ciclo de vida de los hongos proyectado en la pared" style="--i:0">
+          <img src="img/nosotros/libro-manjar-estante.webp" width="700" height="1049" loading="lazy" alt="El Manjar de los Dioses en un estante, entre plantas y hongos" style="--i:1">
+          <img src="img/nosotros/charla-publico.webp" width="1000" height="666" loading="lazy" alt="Público escuchando una charla en una sala con bibliotecas" style="--i:2">
+          <img src="img/nosotros/libro-puertas.webp" width="700" height="1050" loading="lazy" alt="Las Puertas de la Percepción, de Aldous Huxley, en la edición de la editorial" style="--i:3">
+          <img src="img/nosotros/libro-manjar.webp" width="800" height="1000" loading="lazy" alt="El Manjar de los Dioses con el lomo cosido a mano a la vista" style="--i:4">
+          <img src="img/nosotros/columna-mate.webp" width="596" height="556" loading="lazy" alt="Dos personas conversando en una grabación a distancia, una de ellas con un mate" style="--i:5">
+          <img src="img/nosotros/libro-teonanacatl.webp" width="700" height="1050" loading="lazy" alt="Lomo de Teonanácatl en un estante" style="--i:6">
+        </div>
+        <div class="fotos-cinta__grupo" aria-hidden="true">
+          <img src="img/nosotros/charla-hongos.webp" width="1000" height="999" loading="lazy" alt="" style="--i:0">
+          <img src="img/nosotros/libro-manjar-estante.webp" width="700" height="1049" loading="lazy" alt="" style="--i:1">
+          <img src="img/nosotros/charla-publico.webp" width="1000" height="666" loading="lazy" alt="" style="--i:2">
+          <img src="img/nosotros/libro-puertas.webp" width="700" height="1050" loading="lazy" alt="" style="--i:3">
+          <img src="img/nosotros/libro-manjar.webp" width="800" height="1000" loading="lazy" alt="" style="--i:4">
+          <img src="img/nosotros/columna-mate.webp" width="596" height="556" loading="lazy" alt="" style="--i:5">
+          <img src="img/nosotros/libro-teonanacatl.webp" width="700" height="1050" loading="lazy" alt="" style="--i:6">
+        </div>
+      </div>
+    </div>
 
     <!-- CIERRE -->
     <section class="nos-cierre" aria-labelledby="titulo-cierre">
@@ -240,5 +257,6 @@
 
   <script src="js/fichero.js?v=20261215"></script>
   <script src="js/movimiento.js?v=20261215"></script>
+  <script src="js/mate.js?v=20261215"></script>
 </body>
 </html>

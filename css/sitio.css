@@ -901,3 +901,42 @@ main, .cinta-marco { overflow-x: clip; }
 
 .mate__foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 18px; outline: 2px solid var(--kraft); outline-offset: 4px; transition: transform .3s cubic-bezier(.2, .9, .3, 1.2); }
 .mate__nota:hover .mate__foto { transform: rotate(-1deg) scale(1.02); }
+
+/* En Revista Mate: carrusel de notas, todas del mismo ancho */
+.mate__notas {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.mate__notas::-webkit-scrollbar { display: none; }
+.mate__nota { scroll-snap-align: start; padding: 28px 24px 28px 0; border-bottom: 0; }
+.mate__nota + .mate__nota { padding-left: 24px; border-left: 2px solid rgba(230, 207, 170, .35); }
+.mate__nota:first-child .mate__titulo { font-size: clamp(30px, 3.6vw, 44px); }
+.mate__pie { gap: 12px; align-items: center; }
+.mate__flecha {
+  width: 52px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--kraft); border: 3px solid var(--kraft); cursor: pointer;
+  transition: background-color .12s ease, color .12s ease, box-shadow .12s ease, transform .12s ease;
+}
+.mate__flecha:hover:not(:disabled), .mate__flecha:focus-visible { background: var(--kraft); color: var(--tinta); box-shadow: 4px 4px 0 var(--rojo); transform: translate(-2px, -2px); }
+.mate__flecha:disabled { opacity: .35; cursor: default; }
+@media (min-width: 900px) {
+  .mate__notas { grid-template-columns: none; grid-auto-columns: calc(100% / 3); }
+  .mate__nota { padding: 32px 32px 32px 0; }
+  .mate__nota + .mate__nota { padding-left: 32px; }
+}
+
+/* nosotros: cinta de fotos a sangre que pasa despacio (como las tiras de palabras) */
+.fotos-cinta { overflow: hidden; background: var(--tinta); }
+.fotos-cinta__pista { display: flex; width: max-content; animation: fotos-pasan 90s linear infinite; }
+.fotos-cinta:hover .fotos-cinta__pista { animation-play-state: paused; }
+.fotos-cinta__grupo { display: flex; }
+.fotos-cinta img { display: block; height: clamp(240px, 46vh, 460px); width: auto; flex: none; }
+@keyframes fotos-pasan { to { transform: translateX(-50%); } }
+/* entrada: cuando la cinta aparece, cada foto sube y se endereza, una atrás de otra */
+.mov .fotos-cinta:not(.entro) img { opacity: 0; transform: translateY(60px) rotate(-3deg); }
+.mov .fotos-cinta img { transition: opacity .5s ease, transform .8s cubic-bezier(.2, .9, .3, 1.15); transition-delay: calc(var(--i) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  .fotos-cinta { overflow-x: auto; }
+  .fotos-cinta__pista { animation: none; }
+  .fotos-cinta__grupo[aria-hidden] { display: none; }
+}
