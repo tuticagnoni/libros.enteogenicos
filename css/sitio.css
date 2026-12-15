@@ -837,3 +837,20 @@ main, .cinta-marco { overflow-x: clip; }
 .mov .muro__tapas:not(.muro--visto) .muro__tapa img { opacity: 0; transform: rotateY(90deg); }
 .mov .muro--visto .muro__tapa img { transition: opacity .3s ease, transform .6s cubic-bezier(.2, .9, .3, 1.2); transition-delay: var(--d, 0s); }
 .nos-banda--centrada { margin-top: 8px; margin-bottom: 80px; }
+
+/* flecha para volver arriba */
+.arriba {
+  position: fixed; z-index: 40;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tinta); color: var(--kraft); border: 3px solid var(--kraft); cursor: pointer;
+  box-shadow: 4px 4px 0 var(--rojo);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.arriba--visible { opacity: 1; transform: none; pointer-events: auto; }
+.arriba:hover, .arriba:focus-visible { background: var(--rojo); color: var(--tinta); border-color: var(--tinta); box-shadow: 6px 6px 0 var(--tinta); transform: translate(-2px, -2px); }
+.arriba:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--tinta); }
+.arriba svg { transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+.arriba:hover svg { transform: translateY(-3px); }
+@media (min-width: 900px) { .arriba { right: 28px; bottom: 28px; width: 58px; height: 58px; } }

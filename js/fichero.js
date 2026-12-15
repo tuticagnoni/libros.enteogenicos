@@ -495,8 +495,26 @@ function ajustarHeroCelular() {
   document.fonts?.ready.then(() => { anchoPrevio = 0; ajustar(); });
 }
 
+/* ---------- flecha para volver arriba (aparece después del hero) ---------- */
+function flechaArriba() {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'arriba';
+  b.setAttribute('aria-label', 'Volver arriba');
+  b.innerHTML = '<svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 26V3M2 12l9-9 9 9" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>';
+  b.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: SIN_MOVIMIENTO.matches ? 'auto' : 'smooth' });
+    document.querySelector('.encabezado a')?.focus({ preventScroll: true });
+  });
+  document.body.appendChild(b);
+  const mirar = () => b.classList.toggle('arriba--visible', scrollY > innerHeight * 1.2);
+  addEventListener('scroll', mirar, { passive: true });
+  mirar();
+}
+
 async function iniciar() {
   eventos();
+  flechaArriba();
   ajustarHeroCelular();
   igualarBiblioteca();
   if (!$('#mazo')) return; // páginas sin fichero (ej.: nosotros)
