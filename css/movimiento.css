@@ -232,7 +232,7 @@
   .vinetas figure:nth-child(even):hover img { transform: translate(-6px, -6px) rotate(2.5deg); }
 }
 
-/* manifiesto: aviso de "seguí bajando" con flecha que rebota */
+/* manifiesto: flecha que rebota para avisar que hay que seguir bajando */
 .manifiesto--historia .contenedor { position: sticky; }
 .manifiesto__seguir {
   position: absolute; left: 50%; bottom: max(18px, 3vh); transform: translateX(-50%);
@@ -240,7 +240,7 @@
   font-family: var(--f-ui); font-weight: 700; font-size: 13px; letter-spacing: .04em;
   color: var(--rojo-claro); opacity: 1; transition: opacity .4s ease; pointer-events: none;
 }
-.manifiesto__seguir svg { animation: rebote 1.4s ease-in-out infinite; }
+.manifiesto__seguir svg { width: 28px; height: 38px; animation: rebote 1.4s ease-in-out infinite; }
 @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
 .manifiesto--leido .manifiesto__seguir { opacity: 0; }
 /* la frase arranca más legible, para que se entienda que se va completando */
