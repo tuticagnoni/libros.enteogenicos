@@ -176,7 +176,7 @@
     if (pasos && fichasPasos.length) {
       const p = progreso(pasos);
       fichasPasos.forEach((f, i) => f.classList.toggle('llego', p > 0.03 + i * 0.28));
-      pasos.classList.toggle('pasos--leido', p > 0.62);
+      pasos.classList.toggle('pasos--leido', fichasPasos[0].classList.contains('llego'));
     }
 
     requestAnimationFrame(cuadro);
