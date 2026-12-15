@@ -141,28 +141,45 @@
   if (muro) {
     const lugares = $$('.muro__tapa', muro);
     const todas = lugares.map((a) => ({ src: a.firstElementChild.getAttribute('src'), alt: a.firstElementChild.alt }));
-    lugares.forEach((a) => a.firstElementChild.style.setProperty('--d', `${(Math.random() * 0.9).toFixed(2)}s`));
-    const verMuro = new IntersectionObserver((e) => {
-      if (!e[0].isIntersecting) return;
-      verMuro.disconnect();
-      // esperamos a que las tapas estén cargadas, así la entrada se ve entera
-      const listas = Promise.all(lugares.filter((l) => l.offsetParent).map((l) => l.firstElementChild.decode().catch(() => {})));
-      Promise.race([listas, new Promise((r) => setTimeout(r, 2500))]).then(() => muro.classList.add('muro--visto'));
-      setTimeout(() => lugares.forEach((a) => a.firstElementChild.style.removeProperty('--d')), 1800);
+    let girando = false;
+
+    // entrada por filas: cada tapa se da vuelta cuando su fila entra en pantalla
+    const verFila = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const tapa = e.target;
+        verFila.unobserve(tapa);
+        const enFila = lugares.filter((l) => l.offsetParent && l.offsetTop === tapa.offsetTop);
+        tapa.firstElementChild.style.setProperty('--d', `${(enFila.indexOf(tapa) * 0.08).toFixed(2)}s`);
+        const mostrar = () => tapa.classList.add('vista');
+        tapa.firstElementChild.decode().then(mostrar, mostrar);
+        if (!girando) { girando = true; setTimeout(empezarAGirar, 2500); }
+      });
+    }, { threshold: 0.35 });
+    lugares.forEach((l) => verFila.observe(l));
+
+    // después, cada tanto una tapa gira y muestra otro libro (la nueva se carga antes de girar)
+    function empezarAGirar() {
       setInterval(() => {
         if (document.hidden) return;
-        const visibles = lugares.filter((a) => a.offsetParent);
+        const visibles = lugares.filter((a) => a.offsetParent && a.classList.contains('vista'));
+        if (!visibles.length) return;
         const lugar = visibles[Math.floor(Math.random() * visibles.length)];
         const img = lugar.firstElementChild;
-        const enUso = new Set(visibles.map((a) => a.firstElementChild.getAttribute('src')));
+        const enUso = new Set(lugares.filter((a) => a.offsetParent).map((a) => a.firstElementChild.getAttribute('src')));
         const libres = todas.filter((t) => !enUso.has(t.src));
-        if (!libres.length) return;
+        if (!libres.length || img.classList.contains('gira')) return;
         const nueva = libres[Math.floor(Math.random() * libres.length)];
-        img.classList.remove('gira'); void img.offsetWidth; img.classList.add('gira');
-        setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; }, 350);
-      }, 1600);
-    }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
-    verMuro.observe(muro);
+        const precarga = new Image();
+        precarga.src = nueva.src;
+        precarga.decode().then(() => {
+          img.style.transitionDelay = '0s';
+          img.classList.add('gira');
+          setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; }, 350);
+          img.addEventListener('animationend', () => img.classList.remove('gira'), { once: true });
+        }).catch(() => {});
+      }, 1700);
+    }
   }
 
   /* ---------- C. cintas: estrellas que giran y frenan al pasar el mouse ---------- */
