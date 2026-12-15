@@ -54,19 +54,17 @@
 
               <div class="libro__acciones">
                 <button type="button" class="boton boton--cta" data-pedir="${escapar(b.id)}">Pedir este libro</button>
-                <a class="boton" href="#resena">Leer la reseña</a>
               </div>
+
+              <section class="libro__sobre" aria-labelledby="titulo-sobre">
+                <h2 id="titulo-sobre" class="libro__sobre-titulo">Sobre este libro</h2>
+                <div class="libro__texto">${resenaSegura(b.resumenCompleto)}</div>
+                ${b.tags.length ? `<ul class="libro__tags" aria-label="Temas">${b.tags.map((t) => `<li>${escapar(t.replace(/-/g, ' '))}</li>`).join('')}</ul>` : ''}
+              </section>
             </div>
           </div>
         </div>
 
-        <section class="libro__resena" id="resena" aria-labelledby="titulo-resena">
-          <div class="contenedor libro__resena-caja">
-            <h2 id="titulo-resena" class="titulo-medio libro__subtitulo">Reseña</h2>
-            <div class="libro__texto">${resenaSegura(b.resumenCompleto)}</div>
-            ${b.tags.length ? `<ul class="libro__tags" aria-label="Temas">${b.tags.map((t) => `<li>${escapar(t.replace(/-/g, ' '))}</li>`).join('')}</ul>` : ''}
-          </div>
-        </section>
 
         <section class="libro__otros" aria-labelledby="titulo-otros">
           <div class="contenedor">

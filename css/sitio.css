@@ -1003,21 +1003,18 @@ main, .cinta-marco { overflow-x: clip; }
 .libro__acciones { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .libro__acciones .boton { flex: 1 1 200px; }
 
-/* reseña: en negro, para leer tranquilo */
-.libro__resena { background: var(--tinta); color: var(--kraft); padding-block: 72px 80px; box-shadow: 0 1px 0 var(--tinta), 0 -1px 0 var(--tinta); }
-.libro__resena-caja { display: grid; gap: 28px; }
-.libro__subtitulo { font-size: clamp(44px, 7vw, 76px); }
-.libro__resena .libro__subtitulo { color: var(--kraft); text-shadow: 4px 3px 0 var(--rojo); }
+/* sobre este libro: sigue en la misma columna que los datos, mientras la tapa queda fija al lado */
+.libro__sobre { margin-top: 48px; padding-top: 26px; border-top: 6px solid var(--tinta); }
+.libro__sobre-titulo { margin: 0 0 18px; font-family: var(--f-maquina); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .libro__texto { max-width: 64ch; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.7; }
 .libro__texto p { margin: 0 0 1.1em; }
-.libro__texto b, .libro__texto strong { color: var(--rojo-claro); font-weight: 700; }
-.libro__tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.libro__tags li {
-  border: 2px solid var(--kraft); padding: 3px 12px; font-family: var(--f-ui); font-size: 14px; font-weight: 700;
-}
+.libro__texto b, .libro__texto strong { font-weight: 700; }
+.libro__tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+.libro__tags li { border: 2px solid var(--tinta); padding: 3px 12px; font-family: var(--f-ui); font-size: 14px; font-weight: 700; }
+.libro__subtitulo { font-size: clamp(44px, 7vw, 76px); }
 
 /* seguí leyendo: estante con cuatro tapas */
-.libro__otros { padding-block: 72px 88px; }
+.libro__otros { padding-block: 24px 88px; }
 .libro__otros .libro__subtitulo { margin-bottom: 32px; }
 .libro__estante { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; margin: 0; padding: 0; list-style: none; }
 .libro__estante a { display: grid; gap: 6px; text-decoration: none; }
@@ -1045,8 +1042,6 @@ main, .cinta-marco { overflow-x: clip; }
   .libro__cabeza { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 96px); align-items: start; padding-block: 36px 96px; }
   .libro__tapa { width: 100%; max-width: 460px; justify-self: center; margin: 0; position: sticky; top: 32px; }
   .libro__acciones .boton { flex: 0 1 auto; }
-  .libro__resena-caja { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
-  .libro__resena .libro__subtitulo { grid-row: span 2; position: sticky; top: 32px; }
 }
 
 /* entrada: la tapa cae como un sello y los datos suben */
