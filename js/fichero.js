@@ -163,7 +163,6 @@ function fichaHTML(b, conTitulo) {
   // girar la ficha: "+ Reseña" en el frente, "× Volver" en el reverso (el + gira hasta quedar ×)
   const acciones = (reverso) => `
     <div class="ficha__acciones">
-      ${b.precio ? `<span class="ficha__precio">${precioTexto(b.precio)}</span>` : ''}
       <button type="button" class="boton boton--cta boton--chico" data-accion="pedir" data-id="${escapar(b.id)}">Pedir</button>
       <button type="button" class="ficha__girar${reverso ? ' ficha__girar--reverso' : ''}" data-accion="voltear" aria-label="${reverso ? 'Volver al frente de la ficha' : 'Leer la reseña'}">
         <span class="ficha__girar-signo" aria-hidden="true">+</span><span>${reverso ? 'Volver' : 'Reseña'}</span>
@@ -187,6 +186,7 @@ function fichaHTML(b, conTitulo) {
           <dt>AUTOR</dt><dd>${escapar(b.autor)}</dd>
           <dt>AÑO</dt><dd>${escapar(b.anio) || '—'}</dd>
           <dt>PÁGINAS</dt><dd>${b.paginas ? escapar(b.paginas) + ', A5' : 'A5'}</dd>
+          ${b.precio ? `<dt>PRECIO</dt><dd>${precioTexto(b.precio)}</dd>` : ''}
         </dl>
         ${conTitulo || !b.categoria ? '' : `<span class="ficha__tema">${escapar(b.categoria)}</span>`}
       </div>
