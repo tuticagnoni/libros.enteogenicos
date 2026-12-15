@@ -928,7 +928,6 @@ main, .cinta-marco { overflow-x: clip; }
 /* nosotros: cinta de fotos a sangre que pasa despacio (como las tiras de palabras) */
 .fotos-cinta { overflow: hidden; background: var(--tinta); }
 .fotos-cinta__pista { display: flex; width: max-content; animation: fotos-pasan 90s linear infinite; }
-.fotos-cinta:hover .fotos-cinta__pista { animation-play-state: paused; }
 .fotos-cinta__grupo { display: flex; }
 .fotos-cinta img { display: block; height: clamp(240px, 46vh, 460px); width: auto; flex: none; }
 @keyframes fotos-pasan { to { transform: translateX(-50%); } }

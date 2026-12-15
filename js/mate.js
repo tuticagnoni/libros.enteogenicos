@@ -36,6 +36,14 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((notas) => {
       if (!Array.isArray(notas) || !notas.length) return;
+      // Las notas que ya están en la página conservan su foto, así no cambia la imagen al cargar.
+      const clave = (u) => String(u || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+      const fotos = {};
+      pista.querySelectorAll('.mate__nota').forEach((el) => {
+        const a = el.querySelector('a[href]'); const img = el.querySelector('img');
+        if (a && img) fotos[clave(a.href)] = img.getAttribute('src');
+      });
+      notas.forEach((n) => { if (fotos[clave(n.link)]) n.imagen = fotos[clave(n.link)]; });
       pista.innerHTML = notas.map((n) => `
         <article class="mate__nota entro">
           ${n.imagen ? `<img class="mate__foto" src="${escapar(n.imagen)}" width="1200" height="750" loading="lazy" alt="" onerror="this.remove()">` : ''}

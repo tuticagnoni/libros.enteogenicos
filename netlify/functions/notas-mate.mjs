@@ -29,7 +29,8 @@ async function desdeApi() {
     fecha: p.date,
     seccion: p._embedded?.['wp:term']?.[0]?.[0]?.name ? decodificar(p._embedded['wp:term'][0][0].name) : '',
     bajada: primeraOracion(limpiar(p.excerpt?.rendered)),
-    imagen: p._embedded?.['wp:featuredmedia']?.[0]?.source_url || ''
+    // La imagen que la revista usa para compartir la nota (la de portada); si no hay, la destacada.
+    imagen: p.yoast_head_json?.og_image?.[0]?.url || p.jetpack_featured_media_url || p._embedded?.['wp:featuredmedia']?.[0]?.source_url || ''
   }));
 }
 
