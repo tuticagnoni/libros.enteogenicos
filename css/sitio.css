@@ -1104,3 +1104,7 @@ a.ficha__tapa:hover, a.ficha__tapa:focus-visible { transform: translate(-2px, -3
   .libro__estante { grid-template-columns: repeat(4, minmax(0, 200px)); }
   .libro__estante-titulo { font-size: 19px; }
 }
+
+/* cinta verde: toma el fondo de la sección de arriba (crema por defecto, negro si la anterior es negra; js/fichero.js) */
+.cinta-marco:not(.cinta-marco--oscura) { background: transparent; box-shadow: none; margin-top: 40px; padding-block: calc(16px + 3vw) calc(28px + 4vw); }
+.cinta-marco:not(.cinta-marco--oscura) .oficio--fina { border-color: var(--tinta); }

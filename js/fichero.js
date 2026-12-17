@@ -516,6 +516,7 @@ function flechaArriba() {
 async function iniciar() {
   eventos();
   flechaArriba();
+  fondoCinta();
   ajustarHeroCelular();
   igualarBiblioteca();
   if (!$('#mazo')) return; // páginas sin fichero (ej.: nosotros)
@@ -536,3 +537,14 @@ async function iniciar() {
 }
 
 document.addEventListener('DOMContentLoaded', iniciar);
+
+/* La cinta verde del final va sobre crema, salvo que la sección de arriba sea negra: ahí sigue en negro. */
+function fondoCinta() {
+  document.querySelectorAll('.cinta-marco').forEach((cinta) => {
+    let antes = cinta.previousElementSibling;
+    if (antes && antes.tagName === 'MAIN') antes = antes.lastElementChild || antes;
+    const [r, g, b, a = 1] = (getComputedStyle(antes || document.body).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    const oscura = a > 0 && (0.299 * r + 0.587 * g + 0.114 * b) < 90;
+    cinta.classList.toggle('cinta-marco--oscura', oscura);
+  });
+}
