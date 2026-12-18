@@ -141,7 +141,7 @@
   const muro = $('.muro__tapas');
   if (muro) {
     const lugares = $$('.muro__tapa', muro);
-    const todas = lugares.map((a) => ({ src: a.firstElementChild.getAttribute('src'), alt: a.firstElementChild.alt }));
+    const todas = lugares.map((a) => ({ src: a.firstElementChild.getAttribute('src'), alt: a.firstElementChild.alt, href: a.getAttribute('href') }));
     let girando = false;
 
     // entrada por filas: cada tapa se da vuelta cuando su fila entra en pantalla
@@ -176,7 +176,7 @@
         precarga.decode().then(() => {
           img.style.transitionDelay = '0s';
           img.classList.add('gira');
-          setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; }, 350);
+          setTimeout(() => { img.src = nueva.src; img.alt = nueva.alt; lugar.href = nueva.href; }, 350);
           img.addEventListener('animationend', () => img.classList.remove('gira'), { once: true });
         }).catch(() => {});
       }, 1700);
