@@ -1108,3 +1108,60 @@ a.ficha__tapa:hover, a.ficha__tapa:focus-visible { transform: translate(-2px, -3
 /* cinta verde: toma el fondo de la sección de arriba (crema por defecto, negro si la anterior es negra; js/fichero.js) */
 .cinta-marco:not(.cinta-marco--oscura) { background: transparent; box-shadow: none; margin-top: 40px; padding-block: calc(16px + 3vw) calc(28px + 4vw); }
 .cinta-marco:not(.cinta-marco--oscura) .oficio--fina { border-color: var(--tinta); }
+
+/* ==========================================================
+   La biblioteca enteogénica (recorrido.html): pasillo 3D de noche
+   ========================================================== */
+.pagina-recorrido { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #1a1410; }
+.pagina-recorrido .encabezado { flex: none; }
+.recorrido { position: relative; flex: 1; min-height: 0; overflow: hidden; color: var(--kraft); touch-action: none; user-select: none; -webkit-user-select: none; }
+.recorrido__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.recorrido__lienzo.arrastrando { cursor: grabbing; }
+.recorrido__lienzo.sobre-libro { cursor: pointer; }
+.recorrido::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(../img/grafica/grano.png) 0 0 / 512px; mix-blend-mode: multiply; opacity: .5; }
+.recorrido__ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.recorrido__ui > * { pointer-events: auto; }
+.recorrido__ui .recorrido__pie, .recorrido__ui .recorrido__ayuda { pointer-events: none; }
+.recorrido__ui .recorrido__pie a { pointer-events: auto; }
+.recorrido__ayuda { position: absolute; right: 44px; bottom: 200px; margin: 0; text-align: right; font-family: var(--f-maquina); font-weight: 700; font-size: 13px; letter-spacing: .1em; line-height: 1.7; text-transform: uppercase; }
+.recorrido__ayuda span { background: var(--tinta); padding: 6px 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.recorrido__flechas { position: absolute; left: 40px; top: 28%; display: flex; flex-direction: column; gap: 12px; }
+.recorrido__flecha { width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--kraft); background: rgba(22, 16, 10, .6); color: var(--kraft); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+.recorrido__flecha:hover, .recorrido__flecha:focus-visible { background: var(--kraft); color: var(--tinta); }
+.recorrido__vista { position: absolute; right: 44px; bottom: 146px; display: flex; gap: 3px; padding: 3px; border: 2px solid var(--kraft); background: rgba(22, 16, 10, .7); }
+.recorrido__vista > * { display: flex; align-items: center; height: 30px; padding: 0 16px; font-family: var(--f-maquina); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--kraft); }
+.recorrido__vista-activa { background: var(--kraft); color: var(--tinta) !important; }
+.recorrido__vista a:hover { background: rgba(230, 207, 170, .15); }
+.recorrido__pie { position: absolute; left: 44px; right: 44px; bottom: 32px; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 28px; }
+.recorrido__estas { flex-basis: 100%; margin: 0 0 6px 4px; }
+.recorrido__estas { font-family: var(--f-maquina); font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+.recorrido__estas, .recorrido__catalogo { width: max-content; }
+.recorrido__estas { background: var(--tinta); padding: 3px 8px; flex-basis: auto; margin-right: 100%; }
+.recorrido__titulo { margin: 0; font-family: var(--f-titulo); font-stretch: 54%; font-weight: 900; font-size: clamp(64px, min(9vw, 16vh), 150px); line-height: .84; text-transform: uppercase; color: var(--kraft); text-shadow: 6px 5px 0 var(--rojo); }
+.recorrido__catalogo { margin-bottom: 10px; padding: 4px 8px 3px; background: var(--tinta); border-bottom: 2px solid var(--kraft); font-family: var(--f-maquina); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--kraft); text-decoration: none; }
+.recorrido__ficha { position: absolute; right: 44px; top: 32px; width: 300px; padding: 14px 18px 14px; color: var(--tinta); background-color: var(--papel-ficha); background-image: repeating-linear-gradient(transparent 0 27px, rgba(22,16,10,.16) 27px 28px); background-position: 0 12px; border: 3px solid var(--tinta); border-top-width: 6px; box-shadow: 8px 8px 0 var(--tinta); font-family: var(--f-maquina); font-size: 15px; line-height: 28px; }
+.recorrido__ficha p { margin: 0; }
+.recorrido__ficha-titulo { font-family: var(--f-titulo); font-stretch: 58%; font-weight: 900; font-size: 30px; line-height: .95 !important; text-transform: uppercase; margin-bottom: 8px !important; }
+.recorrido__ficha-precio { font-weight: 700; color: var(--rojo); }
+.recorrido__ficha-ver { display: inline-block; margin-top: 8px; font-weight: 700; color: var(--tinta); }
+.recorrido__pastilla { position: fixed; left: 0; top: 0; z-index: 5; margin: -18px 0 0 -70px; padding: 8px 14px; background: var(--kraft); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--rojo); font-family: var(--f-maquina); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; pointer-events: none; }
+.recorrido__sin3d { position: absolute; inset: 0; display: grid; place-content: center; gap: 18px; text-align: center; padding: 24px; }
+.recorrido__sin3d[hidden], .recorrido__ficha[hidden], .recorrido__pastilla[hidden] { display: none; }
+.recorrido__pie { transition: opacity .3s; }
+.recorrido--cerca .recorrido__pie { opacity: 0; }
+
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1100px) {
+  .recorrido__ayuda { left: 16px; right: 16px; top: 14px; bottom: auto; text-align: left; font-size: 12px; letter-spacing: .08em; }
+  .recorrido__flechas { left: 16px; top: auto; bottom: 20px; flex-direction: row; gap: 10px; }
+  .recorrido__flecha { width: 46px; height: 46px; }
+  .recorrido__vista { right: 16px; bottom: 26px; }
+  .recorrido__vista > * { padding: 0 12px; }
+  .recorrido__pie { left: 16px; right: 16px; bottom: 90px; }
+  .recorrido__titulo { font-size: clamp(48px, 17vw, 84px); }
+  .recorrido__catalogo { display: none; }
+  .recorrido__ficha { left: 16px; right: 16px; top: auto; bottom: 90px; width: auto; }
+  .recorrido--cerca .recorrido__pie { display: none; }
+  .recorrido__pastilla { pointer-events: auto; }
+  .recorrido::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: rgba(22, 16, 10, .8); z-index: 1; pointer-events: none; }
+}
+.pagina-recorrido .encabezado { position: relative; z-index: 3; background: var(--kraft); }
